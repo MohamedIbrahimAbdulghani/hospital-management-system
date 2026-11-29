@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Dashboard\AdminDashboardController;
 use App\Http\Controllers\Dashboard\AdminSettingsController;
-use App\Http\Controllers\Dashboard\DoctorDashboardController;
+use App\Http\Controllers\Dashboard\DoctorController;
 use App\Http\Controllers\Dashboard\HrDashboardController;
 use App\Http\Controllers\Dashboard\PatientDashboardController;
 use App\Http\Controllers\Dashboard\SectionController;
@@ -32,6 +32,8 @@ Route::group([
 
             // إدارة الأقسام الطبية
             Route::resource('sections', SectionController::class);
+            // إدارة الأطباء
+            Route::resource('doctors', DoctorController::class);
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن
@@ -46,7 +48,7 @@ Route::group([
         ->prefix('doctor')
         ->name('doctor.')
         ->group(function () {
-            Route::get('/dashboard', [DoctorDashboardController::class, 'index'])->name('dashboard');
+            Route::get('/dashboard', [DoctorController::class, 'index'])->name('dashboard');
         });
 
     // تحويل المسار القديم لبوابة الطبيب

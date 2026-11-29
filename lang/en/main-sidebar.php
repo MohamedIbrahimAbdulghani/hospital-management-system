@@ -34,7 +34,7 @@ return [
     'chart_peity' => 'Chart-peity',
     'sections' => 'Sections',
 
-    'ecommerce' => 'Ecommerce',
+    'doctors' => 'Doctors',
     'products' => 'Products',
     'product_details' => 'Product-Details',
     'cart' => 'Cart',

@@ -26,35 +26,35 @@
 </div>
 @endsection
 @section('content')
-                {{-- Notify Messages --}}
-                @include('Dashboard.messages_alert')
-				<!-- row opened -->
-				<div class="row row-sm">
-					<div class="col-xl-12">
-						<div class="card">
-							<div class="card-body">
-								<div class="table-responsive">
-									<table class="table text-md-nowrap" id="example1">
-										<thead>
-											<tr>
-												<th class="wd-15p border-bottom-0">#</th>
-												<th class="wd-15p border-bottom-0">{{ trans('sections.name_sections') }}</th>
-												<th class="wd-20p border-bottom-0">{{ trans('sections.created_at') }}</th>
-												<th class="wd-15p border-bottom-0">{{ trans('sections.Processes') }}</th>
-											</tr>
-										</thead>
-										<tbody>
-                                        <?php $x=1; ?>
-                                        @foreach($sections as $section)
-                                            <tr>
-                                                <td><?php echo $x++; ?></td>
-                                                <td>{{$section->name}}</td>
-                                                <td>{{$section->created_at->diffForHumans()}}</td>
-                                                <td>
-                                                    <a class="modal-effect btn btn-sm btn-info" data-effect="effect-scale" data-toggle="modal" href="#editSection{{ $section->id }}"><i class="las la-pen"></i></a>
-                                                    <a class="modal-effect btn btn-sm btn-danger" data-effect="effect-scale" data-toggle="modal" href="#deleteSection{{ $section->id }}"><i class="fa fa-trash"></i></a>
-                                                </td>
-                                            </tr>
+    {{-- Notify Messages --}}
+        @include('Dashboard.messages_alert')
+			<!-- row opened -->
+			<div class="row row-sm">
+				<div class="col-xl-12">
+					<div class="card">
+						<div class="card-body">
+							<div class="table-responsive">
+								<table class="table text-md-nowrap" id="example1">
+									<thead>
+										<tr>
+											<th class="wd-15p border-bottom-0">#</th>
+											<th class="wd-15p border-bottom-0">{{ trans('sections.name_sections') }}</th>
+											<th class="wd-20p border-bottom-0">{{ trans('sections.created_at') }}</th>
+											<th class="wd-15p border-bottom-0">{{ trans('sections.Processes') }}</th>
+										</tr>
+									</thead>
+									<tbody>
+                                    <?php $x=1; ?>
+                                    @foreach($sections as $section)
+                                        <tr>
+                                            <td><?php echo $x++; ?></td>
+                                            <td>{{$section->name}}</td>
+                                            <td>{{$section->created_at->diffForHumans()}}</td>
+                                            <td>
+                                                <a class="modal-effect btn btn-sm btn-info" data-effect="effect-scale" data-toggle="modal" href="#editSection{{ $section->id }}"><i class="fa fa-edit"></i></a>
+                                                <a class="modal-effect btn btn-sm btn-danger" data-effect="effect-scale" data-toggle="modal" href="#deleteSection{{ $section->id }}"><i class="fa fa-trash"></i></a>
+                                            </td>
+                                        </tr>
                                             @include('Dashboard.Sections.edit')
                                             @include('Dashboard.Sections.delete')
                                         @endforeach

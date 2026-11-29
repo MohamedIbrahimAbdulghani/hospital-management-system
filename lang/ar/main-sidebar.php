@@ -34,7 +34,7 @@ return [
     'chart_peity' => 'مخططات Peity',
     'sections' => 'الاقسام',
 
-    'ecommerce' => 'المتجر الإلكتروني',
+    'doctors' => 'الاطباء',
     'products' => 'المنتجات',
     'product_details' => 'تفاصيل المنتج',
     'cart' => 'سلة المشتريات',

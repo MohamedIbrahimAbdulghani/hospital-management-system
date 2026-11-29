@@ -22,13 +22,14 @@ return new class extends Migration
             $table->decimal('consultation_fee', 8, 2)->default(0.00);
             $table->decimal('rating', 3, 2)->default(5.00);
             $table->boolean('is_available')->default(true);
-            $table->unsignedInteger('appointments_per_day')->default(20);
+            $table->unsignedInteger('appointments_per_day')->default(20 );
             $table->unsignedInteger('sort_order')->default(0);
 
             $table->timestamps();
             $table->softDeletes();
         });
 
+        // To Create doctor's translations table in database
         Schema::create('doctor_translations', function (Blueprint $table) {
             $table->id();
             $table->foreignId('doctor_id')->constrained('doctors')->cascadeOnDelete();
@@ -36,6 +37,7 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('title')->nullable();
             $table->text('bio')->nullable();
+            $table->string('appointments');
 
             $table->unique(['doctor_id', 'locale']);
         });

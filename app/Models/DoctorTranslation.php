@@ -21,9 +21,5 @@ class DoctorTranslation extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'name',
-        'title',
-        'bio',
-    ];
+    protected $guarded = [];
 }

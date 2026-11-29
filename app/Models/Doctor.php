@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class Doctor extends Model implements TranslatableContract
 {
@@ -21,7 +22,8 @@ class Doctor extends Model implements TranslatableContract
     public array $translatedAttributes = [
         'name',
         'title',
-        'bio',
+        'bio',      
+        'appointments',
     ];
 
     /**
@@ -29,17 +31,7 @@ class Doctor extends Model implements TranslatableContract
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'user_id',
-        'section_id',
-        'license_number',
-        'experience_years',
-        'consultation_fee',
-        'rating',
-        'is_available',
-        'appointments_per_day',
-        'sort_order',
-    ];
+    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.
@@ -108,5 +100,11 @@ class Doctor extends Model implements TranslatableContract
     public function getSectionNameAttribute(): string
     {
         return $this->section?->name ?? '';
+    }
+
+    //  Get the Doctor's image.
+    public function image(): MorphOne
+    {
+        return $this->morphOne(Image::class, 'imageable');
     }
 }
