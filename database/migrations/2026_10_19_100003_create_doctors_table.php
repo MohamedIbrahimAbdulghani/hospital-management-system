@@ -19,10 +19,9 @@ return new class extends Migration
 
             $table->string('license_number', 50)->unique()->nullable();
             $table->unsignedSmallInteger('experience_years')->default(0);
-            $table->decimal('consultation_fee', 8, 2)->default(0.00);
+            $table->decimal('price', 8, 2)->default(0.00);
             $table->decimal('rating', 3, 2)->default(5.00);
-            $table->boolean('is_available')->default(true);
-            $table->unsignedInteger('appointments_per_day')->default(20 );
+            $table->boolean('status')->default(true);
             $table->unsignedInteger('sort_order')->default(0);
 
             $table->timestamps();

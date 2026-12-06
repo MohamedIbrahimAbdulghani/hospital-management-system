@@ -16,7 +16,7 @@ class ServiceSeeder extends Seeder
             [
                 'icon' => 'fa-calendar-check',
                 'sort_order' => 1,
-                'is_active' => true,
+                'status' => true,
                 'ar' => [
                     'title' => 'العيادات الخارجية التخصصية',
                     'description' => 'حجز مسبق مع كبار الاستشاريين في كافة التخصصات الدقيقة مع تنظيم ذكي للمواعيد وتقليل فترات الانتظار.',
@@ -29,7 +29,7 @@ class ServiceSeeder extends Seeder
             [
                 'icon' => 'fa-vial-circle-check',
                 'sort_order' => 2,
-                'is_active' => true,
+                'status' => true,
                 'ar' => [
                     'title' => 'المختبرات والتحاليل الفورية',
                     'description' => 'فحوصات مخبرية وجينية دقيقة تصدر نتائجها رقمياً في ملف المريض فور اعتمادها مع تنبيه فوري.',
@@ -42,7 +42,7 @@ class ServiceSeeder extends Seeder
             [
                 'icon' => 'fa-bed-pulse',
                 'sort_order' => 3,
-                'is_active' => true,
+                'status' => true,
                 'ar' => [
                     'title' => 'العناية المركزة ICU و CCU',
                     'description' => 'أسرّة مجهزة بأحدث أجهزة دعم ومراقبة المؤشرات الحيوية تحت إشراف أطباء العناية الحرجة على مدار الساعة.',
@@ -55,7 +55,7 @@ class ServiceSeeder extends Seeder
             [
                 'icon' => 'fa-x-ray',
                 'sort_order' => 4,
-                'is_active' => true,
+                'status' => true,
                 'ar' => [
                     'title' => 'الأشعة والتصوير التشخيصي الرقمي',
                     'description' => 'أجهزة رنين مغناطيسي 3T وأشعة مقطعية عالية السرعة وموجات فوق صوتية لتشخيص أدق التفاصيل بأمان.',
@@ -68,7 +68,7 @@ class ServiceSeeder extends Seeder
             [
                 'icon' => 'fa-hospital-user',
                 'sort_order' => 5,
-                'is_active' => true,
+                'status' => true,
                 'ar' => [
                     'title' => 'جراحة اليوم الواحد والمناظير',
                     'description' => 'عمليات جراحية دقيقة بأحدث تقنيات المناظير تتيح للمريض التعافي ومغادرة المستشفى في نفس اليوم بأمان.',
@@ -81,7 +81,7 @@ class ServiceSeeder extends Seeder
             [
                 'icon' => 'fa-truck-medical',
                 'sort_order' => 6,
-                'is_active' => true,
+                'status' => true,
                 'ar' => [
                     'title' => 'طوارئ وإسعاف القلب (24/7)',
                     'description' => 'استجابة فائقة السرعة للحوادث والأزمات القلبية مع قسطرة طارئة وأسطول سيارات إسعاف مجهزة بأحدث المعدات.',

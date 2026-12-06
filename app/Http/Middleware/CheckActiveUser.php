@@ -15,7 +15,7 @@ class CheckActiveUser
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && ! Auth::user()->is_active) {
+        if (Auth::check() && ! Auth::user()->status) {
             Auth::logout();
 
             $request->session()->invalidate();

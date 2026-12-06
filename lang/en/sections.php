@@ -2,8 +2,7 @@
 
 return [
     'title_sections' => 'Sections',
-    'view_sections' => 'View Sections',
-    'description_sections' => 'View Sections',
+    'view_section' => 'View Sections',
     'add_sections' => 'Add Section',
     'edit_sections' => 'Edit Section',
     'delete_sections' => 'Delete Section',
@@ -15,6 +14,8 @@ return [
     'submit' => 'Submit',
     'Close' => 'Close',
     'Warning' => 'Are you sure you want to delete?',
+
+    'view_all_sections' => 'View All Sections',
 
     // Validation Messages
     'name_required' => 'The section name is required',

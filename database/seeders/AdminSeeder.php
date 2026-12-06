@@ -13,13 +13,17 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
+        // Generate phone number using UserFactory
+        $phone = User::factory()->make()->phone;
+
         $admin = User::firstOrCreate(
             ['email' => 'mohamedibrahimabdulghani@gmail.com'],
             [
                 'name' => 'Mohamed Ibrahim Abdulghani',
+                'phone' => $phone,
                 'password' => Hash::make('123'),
                 'role' => 'admin',
-                'is_active' => true,
+                'status' => true,
                 'must_change_password' => false,
                 'email_verified_at' => now(),
             ]

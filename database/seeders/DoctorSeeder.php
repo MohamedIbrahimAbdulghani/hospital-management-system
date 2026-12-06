@@ -21,7 +21,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Cardiology & Cardiac Surgery',
                 'experience_years' => 15,
-                'consultation_fee' => 300.00,
+                'price' => 300.00,
                 'rating' => 5.00,
                 '' => 'Dashboard/img/faces/1.jpg',
                 'license_number' => 'DOC-9982',
@@ -44,7 +44,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Cardiology & Cardiac Surgery',
                 'experience_years' => 18,
-                'consultation_fee' => 450.00,
+                'price' => 450.00,
                 'rating' => 4.95,
                 'license_number' => 'DOC-9983',
                 'sort_order' => 1,
@@ -66,7 +66,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Ophthalmology & LASIK',
                 'experience_years' => 14,
-                'consultation_fee' => 380.00,
+                'price' => 380.00,
                 'rating' => 4.90,
                 'license_number' => 'DOC-9984',
                 'sort_order' => 2,
@@ -88,7 +88,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Orthopedics & Spine Center',
                 'experience_years' => 20,
-                'consultation_fee' => 500.00,
+                'price' => 500.00,
                 'rating' => 4.98,
                 'license_number' => 'DOC-9985',
                 'sort_order' => 3,
@@ -110,7 +110,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Pediatrics & NICU',
                 'experience_years' => 16,
-                'consultation_fee' => 350.00,
+                'price' => 350.00,
                 'rating' => 4.88,
                 'license_number' => 'DOC-9986',
                 'sort_order' => 4,
@@ -132,7 +132,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Neurology & Neurosurgery',
                 'experience_years' => 19,
-                'consultation_fee' => 550.00,
+                'price' => 550.00,
                 'rating' => 4.96,
                 'license_number' => 'DOC-9987',
                 'sort_order' => 5,
@@ -154,7 +154,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Dermatology & Aesthetic Care',
                 'experience_years' => 12,
-                'consultation_fee' => 320.00,
+                'price' => 320.00,
                 'rating' => 4.85,
                 'license_number' => 'DOC-9988',
                 'sort_order' => 6,
@@ -176,7 +176,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'General & Laparoscopic Surgery',
                 'experience_years' => 17,
-                'consultation_fee' => 420.00,
+                'price' => 420.00,
                 'rating' => 4.92,
                 'license_number' => 'DOC-9989',
                 'sort_order' => 7,
@@ -198,7 +198,7 @@ class DoctorSeeder extends Seeder
                 'password' => '123',
                 'section_en' => 'Obstetrics, Gynecology & IVF',
                 'experience_years' => 15,
-                'consultation_fee' => 400.00,
+                'price' => 400.00,
                 'rating' => 4.94,
                 'license_number' => 'DOC-9990',
                 'sort_order' => 8,
@@ -218,15 +218,22 @@ class DoctorSeeder extends Seeder
         ];
 
         foreach ($doctorsData as $doc) {
-            $user = User::updateOrCreate(
-                ['email' => $doc['email']],
-                [
-                    'name' => $doc['ar']['name'],
-                    'password' => Hash::make($doc['password'] ?? '123'),
-                    'role' => 'doctor',
-                    'is_active' => true,
-                ]
-            );
+
+            $user = User::firstOrNew([
+                'email' => $doc['email'],
+            ]);
+
+            $user->name = $doc['ar']['name'];
+            $user->password = Hash::make($doc['password'] ?? '123');
+            $user->role = 'doctor';
+            $user->status = true;
+
+            // Generate phone using UserFactory if missing
+            if (blank($user->phone)) {
+                $user->phone = User::factory()->make()->phone;
+            }
+
+            $user->save();
 
             // Assign role if spatie/permission is used
             if (method_exists($user, 'assignRole')) {
@@ -246,10 +253,9 @@ class DoctorSeeder extends Seeder
                     'section_id' => $section?->id,
                     'license_number' => $doc['license_number'] ?? ('DOC-' . rand(1000, 9999)),
                     'experience_years' => $doc['experience_years'],
-                    'consultation_fee' => $doc['consultation_fee'],
+                    'price' => $doc['price'],
                     'rating' => $doc['rating'],
-                    'is_available' => true,
-                    'appointments_per_day' => 20,
+                    'status' => true,
                     'sort_order' => $doc['sort_order'],
                     'ar' => $doc['ar'],
                     'en' => $doc['en'],

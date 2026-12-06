@@ -2,9 +2,7 @@
 
 return [
     'title_sections' => 'الأقسام',
-    'view_sections' => 'عرض الأقسام',
-    'description_sections' => 'عرض الأقسام',
-    'add_sections' => 'إضافة قسم',
+    'add_section' => 'إضافة قسم',
     'edit_sections' => 'تعديل قسم',
     'delete_sections' => 'حذف قسم',
     'name_sections' => 'اسم القسم',
@@ -15,6 +13,8 @@ return [
     'submit' => 'تأكيد',
     'Close' => 'إغلاق',
     'Warning' => 'هل انت متاكد من عملية الحذف؟',
+
+    'view_all_sections' => 'عرض جميع الأقسام',
 
     // Validation Messages
     'name_required' => 'يرجى إدخال اسم القسم',

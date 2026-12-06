@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Repositories\Doctors\DoctorRepository;
+use App\Repositories\Doctors\DoctorRepositoryInterface;
 use Illuminate\Support\ServiceProvider;
 use App\Repositories\Sections\SectionRepositoryInterface;
 use App\Repositories\Sections\SectionRepository;
@@ -17,6 +19,12 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(
             SectionRepositoryInterface::class,
             SectionRepository::class
+        );
+
+        // Doctors
+        $this->app->bind(
+            DoctorRepositoryInterface::class,
+            DoctorRepository::class
         );
     }
 

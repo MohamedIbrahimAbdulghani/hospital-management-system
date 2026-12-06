@@ -45,7 +45,7 @@ class User extends Authenticatable
         'role',
         'phone',
         'avatar',
-        'is_active',
+        'status',
         'must_change_password',
     ];
 
@@ -66,7 +66,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'is_active' => 'boolean',
+            'status' => 'boolean',
             'must_change_password' => 'boolean',
         ];
     }
@@ -182,7 +182,7 @@ class User extends Authenticatable
      */
     public function scopeActive(Builder $query): Builder
     {
-        return $query->where('is_active', true);
+        return $query->where('status', true);
     }
 
     /**

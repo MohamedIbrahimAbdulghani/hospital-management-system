@@ -173,7 +173,7 @@ class FortifyServiceProvider extends ServiceProvider
 
             // Any failure (non-existent email/phone, bad password, deactivated account)
             // returns null, triggering the exact same generic error without disclosing reason
-            if (! $user || ! $passwordMatches || ! $user->is_active) {
+            if (! $user || ! $passwordMatches || ! $user->status) {
                 return null;
             }
 

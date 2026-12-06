@@ -7,20 +7,22 @@ use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Doctor;
-
+use App\Repositories\Doctors\DoctorRepositoryInterface;
 
 class DoctorController extends Controller
 {
+    private $doctorRepository;
+
+    public function __construct(DoctorRepositoryInterface $doctorRepository)
+    {
+        $this->doctorRepository = $doctorRepository;
+    }
     /**
      * Display a listing of the resource.
      */
-    public function index(): View
+    public function index()
     {
-        // $doctors = Doctor::find(8);
-        // dd($doctors->image);
-        $doctor = Auth::user()->doctor;
-
-        return view('Dashboard.Doctor.dashboard', compact('doctor'));
+        return $this->doctorRepository->index();
     }
 
     /**
@@ -28,7 +30,7 @@ class DoctorController extends Controller
      */
     public function create()
     {
-        //
+        return $this->doctorRepository->create();
     }
 
     /**
@@ -36,7 +38,7 @@ class DoctorController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return $this->doctorRepository->store($request);
     }
 
     /**
@@ -60,7 +62,7 @@ class DoctorController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        return $this->doctorRepository->update($request, $id);
     }
 
     /**
@@ -68,6 +70,6 @@ class DoctorController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        return $this->doctorRepository->destroy($id);
     }
 }

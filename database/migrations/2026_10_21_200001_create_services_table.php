@@ -16,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('icon')->nullable(); // FontAwesome icon class e.g. fa-briefcase-medical
             $table->unsignedInteger('sort_order')->default(0);
-            $table->boolean('is_active')->default(true);
+            $table->boolean('status')->default(true);
             $table->timestamps();
         });
 

@@ -1,4 +1,7 @@
 @extends('Dashboard.layouts.master')
+@section('title')
+    {{ trans('sections.view_all_sections') }}
+@stop
 @section('css')
 <!-- Internal Data table css -->
 <link href="{{URL::asset('Dashboard/plugins/datatable/css/dataTables.bootstrap4.min.css')}}" rel="stylesheet" />
@@ -12,14 +15,14 @@
 <div class="breadcrumb-header justify-content-between">
     <div class="my-auto">
         <div class="d-flex">
-            <h4 class="content-title mb-0 my-auto">{{ trans('sections.title_sections') }}</h4>
-            <span class="text-muted mt-1 tx-13 mr-2 mb-0">/ {{ trans('sections.view_sections') }}</span>
+            <h4 class="my-auto mb-0 content-title">{{ trans('sections.title_sections') }}</h4>
+            <span class="mt-1 mb-0 mr-2 text-muted tx-13">/ {{ trans('sections.view_all_sections') }}</span>
         </div>
     </div>
     <div class="d-flex my-xl-auto right-content">
         <div class="pr-1 mb-3 mb-xl-0">
-            <button type="button" class="btn btn-primary ml-2" data-toggle="modal" data-target="#addSection">
-                <i class="mdi mdi-plus ml-1"></i> {{ trans('sections.add_sections') }}
+            <button type="button" class="ml-2 btn btn-primary" data-toggle="modal" data-target="#addSection">
+                <i class="ml-1 mdi mdi-plus"></i> {{ trans('sections.add_section') }}
             </button>
         </div>
     </div>

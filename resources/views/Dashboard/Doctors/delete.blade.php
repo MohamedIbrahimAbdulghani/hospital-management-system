@@ -1,10 +1,10 @@
 <!-- Modal -->
-<div class="modal fade" id="deleteSection{{ $section->id }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+<div class="modal fade" id="deleteDoctor{{ $doctor->id }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
      aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">{{trans('sections.delete_sections')}}</h5>
+                <h5 class="modal-title" id="exampleModalLabel">{{trans('doctors.delete_doctors')}}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -13,12 +13,12 @@
                 {{ method_field('delete') }}
                 {{ csrf_field() }}
                 <div class="modal-body">
-                    <input type="hidden" name="id" value="{{ $section->id }}">
-                    <h5>{{trans('sections.Warning')}}</h5>
+                    <input type="hidden" name="id" value="{{ $doctor->id }}">
+                    <h5>{{trans('doctors.Warning')}}</h5>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{trans('sections.Close')}}</button>
-                    <button type="submit" class="btn btn-danger">{{trans('sections.submit')}}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{trans('doctors.Close')}}</button>
+                    <button type="submit" class="btn btn-danger">{{trans('doctors.submit')}}</button>
                 </div>
             </form>
         </div>

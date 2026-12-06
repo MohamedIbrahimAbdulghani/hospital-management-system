@@ -24,7 +24,7 @@ return new class extends Migration
             $table->text('two_factor_recovery_codes')->nullable();
             $table->timestamp('two_factor_confirmed_at')->nullable();
             $table->rememberToken();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('status')->default(true);
             $table->boolean('must_change_password')->default(false);
             $table->timestamps();
             $table->softDeletes();

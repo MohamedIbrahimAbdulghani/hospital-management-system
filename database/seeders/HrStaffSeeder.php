@@ -14,17 +14,23 @@ class HrStaffSeeder extends Seeder
      */
     public function run(): void
     {
-        $hrUser = User::firstOrCreate(
-            ['email' => 'hr@hospital.com'],
-            [
-                'name' => 'أيمن سعيد (مسؤول HR)',
-                'password' => Hash::make('123'),
-                'role' => 'hr',
-                'is_active' => true,
-                'must_change_password' => false,
-                'email_verified_at' => now(),
-            ]
-        );
+        $hrUser = User::firstOrNew([
+            'email' => 'hr@hospital.com',
+        ]);
+
+        $hrUser->name = 'أيمن سعيد (مسؤول HR)';
+        $hrUser->password = Hash::make('123');
+        $hrUser->role = 'hr';
+        $hrUser->status = true;
+        $hrUser->must_change_password = false;
+        $hrUser->email_verified_at = now();
+
+        // Generate phone using UserFactory if missing
+        if (blank($hrUser->phone)) {
+            $hrUser->phone = User::factory()->make()->phone;
+        }
+
+        $hrUser->save();
 
         if (! $hrUser->hasRole('hr')) {
             $hrUser->assignRole('hr');

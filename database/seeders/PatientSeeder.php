@@ -14,18 +14,22 @@ class PatientSeeder extends Seeder
      */
     public function run(): void
     {
-        
-        $patientUser = User::firstOrCreate(
-            ['email' => 'patient@hospital.com'],
-            [
-                'name' => 'محمود حسن (مريض)',
-                'password' => Hash::make('123'),
-                'role' => 'patient',
-                'is_active' => true,
-                'must_change_password' => false,
-                'email_verified_at' => now(),
-            ]
-        );
+        $patientUser = User::firstOrNew([
+            'email' => 'patient@hospital.com',
+        ]);
+
+        $patientUser->name = 'محمود حسن (مريض)';
+        $patientUser->password = Hash::make('123');
+        $patientUser->role = 'patient';
+        $patientUser->status = true;
+        $patientUser->must_change_password = false;
+        $patientUser->email_verified_at = now();
+
+        if (blank($patientUser->phone)) {
+            $patientUser->phone = User::factory()->make()->phone;
+        }
+
+        $patientUser->save();
 
         if (! $patientUser->hasRole('patient')) {
             $patientUser->assignRole('patient');

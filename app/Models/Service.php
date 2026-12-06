@@ -29,7 +29,7 @@ class Service extends Model implements TranslatableContract
     protected $fillable = [
         'icon',
         'sort_order',
-        'is_active',
+        'status',
     ];
 
     /**
