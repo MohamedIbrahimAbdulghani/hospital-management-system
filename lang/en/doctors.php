@@ -37,4 +37,6 @@ return [
     'name_unique' => 'The doctor name already exists',
     'id_required' => 'The doctor ID is required',
     'id_exists' => 'The selected doctor does not exist',
+
+    'add_success' => 'Added Doctor Successful',
 ];

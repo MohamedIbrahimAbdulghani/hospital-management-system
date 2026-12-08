@@ -37,7 +37,7 @@ class HomeController extends Controller
 
         // 3. Services - Active, ordered with translations
         $services = Service::query()
-            ->where('is_active', true)
+            ->where('status', true)
             ->orderBy('sort_order', 'asc')
             ->with('translations')
             ->get();
@@ -47,20 +47,20 @@ class HomeController extends Controller
             ->with([
                 'translations',
                 'user' => function ($query) {
-                    $query->select(['id', 'name', 'avatar', 'is_active']);
+                    $query->select(['id', 'name', 'avatar', 'status']);
                 },
                 'section.translations',
             ])
-            ->where('is_available', true)
+            ->where('status', true)
             ->whereHas('user', function ($query) {
-                $query->where('is_active', true);
+                $query->where('status', true);
             })
             ->orderBy('sort_order', 'asc')
             ->take(8)
             ->get();
 
         // 5. Dynamic Statistics
-        $doctorsCount = Doctor::where('is_available', true)->count();
+        $doctorsCount = Doctor::where('status', true)->count();
         $departmentsCount = Section::count();
 
         $stats = (object) [

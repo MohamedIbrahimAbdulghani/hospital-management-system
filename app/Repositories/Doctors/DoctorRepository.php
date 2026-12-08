@@ -4,9 +4,16 @@ namespace App\Repositories\Doctors;
 
 use App\Models\Doctor;
 use App\Models\Section;
+use App\Models\User;
 use App\Repositories\Doctors\DoctorRepositoryInterface;
+use App\Traits\UploadTrait;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class DoctorRepository implements DoctorRepositoryInterface {
+
+    use UploadTrait;
+
     public function index()
     {
         $doctors = Doctor::all();
@@ -17,8 +24,38 @@ class DoctorRepository implements DoctorRepositoryInterface {
         $sections = Section::all();
         return view('Dashboard.Doctors.create', compact('sections'));
     }
-    public function store($request) {
-        return $request;
+    public function store($request)
+    {
+        DB::beginTransaction();
+        try {
+            // insert in user
+            $user = User::create([
+                'name'     => $request->name,
+                'email'    => $request->email,
+                'password' => Hash::make($request->password),
+                'phone'    => $request->phone,
+                'role'     => 'doctor',
+            ]);
+            // insert doctor
+            $doctor = Doctor::create([
+                'user_id'      => $user->id,
+                'section_id'   => $request->section_id,
+                'price'        => $request->price,
+                'status'       => 1,
+                'name'         => $request->name,
+                'appointments' => implode(',', $request->appointments),
+            ]);
+            // insert image (use UploadTrait())
+            $this->verifyAndStoreImage($request, 'photo', 'doctors', 'upload_image', $doctor->id, Doctor::class);
+            DB::commit();
+            flash(trans('doctors.add_success'))->success();
+            return redirect()->back();
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            flash($e->getMessage())->error()->important();
+            return redirect()->back()->withInput();
+        }
     }
     public function edit($id) {
 

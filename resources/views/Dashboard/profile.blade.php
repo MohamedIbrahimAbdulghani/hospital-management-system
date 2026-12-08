@@ -6,18 +6,18 @@
 				<div class="breadcrumb-header justify-content-between">
 					<div class="my-auto">
 						<div class="d-flex">
-							<h4 class="content-title mb-0 my-auto">Pages</h4><span class="text-muted mt-1 tx-13 mr-2 mb-0">/ Profile</span>
+							<h4 class="my-auto mb-0 content-title">Pages</h4><span class="mt-1 mb-0 mr-2 text-muted tx-13">/ Profile</span>
 						</div>
 					</div>
 					<div class="d-flex my-xl-auto right-content">
 						<div class="pr-1 mb-3 mb-xl-0">
-							<button type="button" class="btn btn-info btn-icon ml-2"><i class="mdi mdi-filter-variant"></i></button>
+							<button type="button" class="ml-2 btn btn-info btn-icon"><i class="mdi mdi-filter-variant"></i></button>
 						</div>
 						<div class="pr-1 mb-3 mb-xl-0">
-							<button type="button" class="btn btn-danger btn-icon ml-2"><i class="mdi mdi-star"></i></button>
+							<button type="button" class="ml-2 btn btn-danger btn-icon"><i class="mdi mdi-star"></i></button>
 						</div>
 						<div class="pr-1 mb-3 mb-xl-0">
-							<button type="button" class="btn btn-warning  btn-icon ml-2"><i class="mdi mdi-refresh"></i></button>
+							<button type="button" class="ml-2 btn btn-warning btn-icon"><i class="mdi mdi-refresh"></i></button>
 						</div>
 						<div class="mb-3 mb-xl-0">
 							<div class="btn-group dropdown">
@@ -61,15 +61,15 @@
 										<div class="row">
 											<div class="col-md-4 col mb20">
 												<h5>947</h5>
-												<h6 class="text-small text-muted mb-0">Followers</h6>
+												<h6 class="mb-0 text-small text-muted">Followers</h6>
 											</div>
 											<div class="col-md-4 col mb20">
 												<h5>583</h5>
-												<h6 class="text-small text-muted mb-0">Tweets</h6>
+												<h6 class="mb-0 text-small text-muted">Tweets</h6>
 											</div>
 											<div class="col-md-4 col mb20">
 												<h5>48</h5>
-												<h6 class="text-small text-muted mb-0">Posts</h6>
+												<h6 class="mb-0 text-small text-muted">Posts</h6>
 											</div>
 										</div>
 										<hr class="mg-y-30">
@@ -110,30 +110,30 @@
 										</div>
 										<hr class="mg-y-30">
 										<h6>Skills</h6>
-										<div class="skill-bar mb-4 clearfix mt-3">
+										<div class="clearfix mt-3 mb-4 skill-bar">
 											<span>HTML5 / CSS3</span>
-											<div class="progress mt-2">
+											<div class="mt-2 progress">
 												<div class="progress-bar bg-primary-gradient" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 85%"></div>
 											</div>
 										</div>
 										<!--skill bar-->
-										<div class="skill-bar mb-4 clearfix">
+										<div class="clearfix mb-4 skill-bar">
 											<span>Javascript</span>
-											<div class="progress mt-2">
+											<div class="mt-2 progress">
 												<div class="progress-bar bg-danger-gradient" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 89%"></div>
 											</div>
 										</div>
 										<!--skill bar-->
-										<div class="skill-bar mb-4 clearfix">
+										<div class="clearfix mb-4 skill-bar">
 											<span>Bootstrap</span>
-											<div class="progress mt-2">
+											<div class="mt-2 progress">
 												<div class="progress-bar bg-success-gradient" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 80%"></div>
 											</div>
 										</div>
 										<!--skill bar-->
-										<div class="skill-bar clearfix">
+										<div class="clearfix skill-bar">
 											<span>Coffee</span>
-											<div class="progress mt-2">
+											<div class="mt-2 progress">
 												<div class="progress-bar bg-info-gradient" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" style="width: 95%"></div>
 											</div>
 										</div>
@@ -154,8 +154,8 @@
 											</div>
 											<div class="mr-auto">
 												<h5 class="tx-13">Orders</h5>
-												<h2 class="mb-0 tx-22 mb-1 mt-1">1,587</h2>
-												<p class="text-muted mb-0 tx-11"><i class="si si-arrow-up-circle text-success mr-1"></i>increase</p>
+												<h2 class="mt-1 mb-0 mb-1 tx-22">1,587</h2>
+												<p class="mb-0 text-muted tx-11"><i class="mr-1 si si-arrow-up-circle text-success"></i>increase</p>
 											</div>
 										</div>
 									</div>
@@ -170,8 +170,8 @@
 											</div>
 											<div class="mr-auto">
 												<h5 class="tx-13">Revenue</h5>
-												<h2 class="mb-0 tx-22 mb-1 mt-1">46,782</h2>
-												<p class="text-muted mb-0 tx-11"><i class="si si-arrow-up-circle text-success mr-1"></i>increase</p>
+												<h2 class="mt-1 mb-0 mb-1 tx-22">46,782</h2>
+												<p class="mb-0 text-muted tx-11"><i class="mr-1 si si-arrow-up-circle text-success"></i>increase</p>
 											</div>
 										</div>
 									</div>
@@ -186,8 +186,8 @@
 											</div>
 											<div class="mr-auto">
 												<h5 class="tx-13">Product sold</h5>
-												<h2 class="mb-0 tx-22 mb-1 mt-1">1,890</h2>
-												<p class="text-muted mb-0 tx-11"><i class="si si-arrow-up-circle text-success mr-1"></i>increase</p>
+												<h2 class="mt-1 mb-0 mb-1 tx-22">1,890</h2>
+												<p class="mb-0 text-muted tx-11"><i class="mr-1 si si-arrow-up-circle text-success"></i>increase</p>
 											</div>
 										</div>
 									</div>
@@ -200,22 +200,22 @@
 									<!-- Tabs -->
 									<ul class="nav nav-tabs profile navtab-custom panel-tabs">
 										<li class="active">
-											<a href="#home" data-toggle="tab" aria-expanded="true"> <span class="visible-xs"><i class="las la-user-circle tx-16 mr-1"></i></span> <span class="hidden-xs">ABOUT ME</span> </a>
+											<a href="#home" data-toggle="tab" aria-expanded="true"> <span class="visible-xs"><i class="mr-1 las la-user-circle tx-16"></i></span> <span class="hidden-xs">ABOUT ME</span> </a>
 										</li>
 										<li class="">
-											<a href="#profile" data-toggle="tab" aria-expanded="false"> <span class="visible-xs"><i class="las la-images tx-15 mr-1"></i></span> <span class="hidden-xs">GALLERY</span> </a>
+											<a href="#profile" data-toggle="tab" aria-expanded="false"> <span class="visible-xs"><i class="mr-1 las la-images tx-15"></i></span> <span class="hidden-xs">GALLERY</span> </a>
 										</li>
 										<li class="">
-											<a href="#settings" data-toggle="tab" aria-expanded="false"> <span class="visible-xs"><i class="las la-cog tx-16 mr-1"></i></span> <span class="hidden-xs">SETTINGS</span> </a>
+											<a href="#settings" data-toggle="tab" aria-expanded="false"> <span class="visible-xs"><i class="mr-1 las la-cog tx-16"></i></span> <span class="hidden-xs">SETTINGS</span> </a>
 										</li>
 									</ul>
 								</div>
-								<div class="tab-content border-left border-bottom border-right border-top-0 p-4">
+								<div class="p-4 tab-content border-left border-bottom border-right border-top-0">
 									<div class="tab-pane active" id="home">
-										<h4 class="tx-15 text-uppercase mb-3">BIOdata</h4>
+										<h4 class="mb-3 tx-15 text-uppercase">BIOdata</h4>
 										<p class="m-b-5">Hi I'm Petey Cruiser,has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt.Cras dapibus. Vivamus elementum semper nisi. Aenean vulputate eleifend tellus. Aenean leo ligula, porttitor eu, consequat vitae, eleifend ac, enim.</p>
 										<div class="m-t-30">
-											<h4 class="tx-15 text-uppercase mt-3">Experience</h4>
+											<h4 class="mt-3 tx-15 text-uppercase">Experience</h4>
 											<div class=" p-t-10">
 												<h5 class="text-primary m-b-5 tx-14">Lead designer / Developer</h5>
 												<p class="">websitename.com</p>
@@ -227,58 +227,58 @@
 												<h5 class="text-primary m-b-5 tx-14">Senior Graphic Designer</h5>
 												<p class="">coderthemes.com</p>
 												<p><b>2007-2009</b></p>
-												<p class="text-muted tx-13 mb-0">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
+												<p class="mb-0 text-muted tx-13">Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>
 											</div>
 										</div>
 									</div>
 									<div class="tab-pane" id="profile">
 										<div class="row">
 											<div class="col-sm-4">
-												<div class="border p-1 card thumb">
+												<div class="p-1 border card thumb">
 													<a href="#" class="image-popup" title="Screenshot-2"> <img src="{{URL::asset('assets/img/photos/7.jpg')}}" class="thumb-img" alt="work-thumbnail"> </a>
-													<h4 class="text-center tx-14 mt-3 mb-0">Gallary Image</h4>
+													<h4 class="mt-3 mb-0 text-center tx-14">Gallary Image</h4>
 													<div class="ga-border"></div>
-													<p class="text-muted text-center"><small>Photography</small></p>
+													<p class="text-center text-muted"><small>Photography</small></p>
 												</div>
 											</div>
 											<div class="col-sm-4">
-												<div class=" border p-1 card thumb">
+												<div class="p-1 border  card thumb">
 													<a href="#" class="image-popup" title="Screenshot-2"> <img src="{{URL::asset('assets/img/photos/8.jpg')}}" class="thumb-img" alt="work-thumbnail"> </a>
-													<h4 class="text-center tx-14 mt-3 mb-0">Gallary Image</h4>
+													<h4 class="mt-3 mb-0 text-center tx-14">Gallary Image</h4>
 													<div class="ga-border"></div>
-													<p class="text-muted text-center"><small>Photography</small></p>
+													<p class="text-center text-muted"><small>Photography</small></p>
 												</div>
 											</div>
 											<div class="col-sm-4">
-												<div class=" border p-1 card thumb">
+												<div class="p-1 border  card thumb">
 													<a href="#" class="image-popup" title="Screenshot-2"> <img src="{{URL::asset('assets/img/photos/9.jpg')}}" class="thumb-img" alt="work-thumbnail"> </a>
-													<h4 class="text-center tx-14 mt-3 mb-0">Gallary Image</h4>
+													<h4 class="mt-3 mb-0 text-center tx-14">Gallary Image</h4>
 													<div class="ga-border"></div>
-													<p class="text-muted text-center"><small>Photography</small></p>
+													<p class="text-center text-muted"><small>Photography</small></p>
 												</div>
 											</div>
 											<div class="col-sm-4">
-												<div class=" border p-1 card thumb  mb-xl-0">
+												<div class="p-1 border  card thumb mb-xl-0">
 													<a href="#" class="image-popup" title="Screenshot-2"> <img src="{{URL::asset('assets/img/photos/10.jpg')}}" class="thumb-img" alt="work-thumbnail"> </a>
-													<h4 class="text-center tx-14 mt-3 mb-0">Gallary Image</h4>
+													<h4 class="mt-3 mb-0 text-center tx-14">Gallary Image</h4>
 													<div class="ga-border"></div>
-													<p class="text-muted text-center"><small>Photography</small></p>
+													<p class="text-center text-muted"><small>Photography</small></p>
 												</div>
 											</div>
 											<div class="col-sm-4">
-												<div class=" border p-1 card thumb  mb-xl-0">
+												<div class="p-1 border  card thumb mb-xl-0">
 													<a href="#" class="image-popup" title="Screenshot-2"> <img src="{{URL::asset('assets/img/photos/6.jpg')}}" class="thumb-img" alt="work-thumbnail"> </a>
-													<h4 class="text-center tx-14 mt-3 mb-0">Gallary Image</h4>
+													<h4 class="mt-3 mb-0 text-center tx-14">Gallary Image</h4>
 													<div class="ga-border"></div>
-													<p class="text-muted text-center"><small>Photography</small></p>
+													<p class="text-center text-muted"><small>Photography</small></p>
 												</div>
 											</div>
 											<div class="col-sm-4">
-												<div class=" border p-1 card thumb  mb-xl-0">
+												<div class="p-1 border  card thumb mb-xl-0">
 													<a href="#" class="image-popup" title="Screenshot-2"> <img src="{{URL::asset('assets/img/photos/5.jpg')}}" class="thumb-img" alt="work-thumbnail"> </a>
-													<h4 class="text-center tx-14 mt-3 mb-0">Gallary Image</h4>
+													<h4 class="mt-3 mb-0 text-center tx-14">Gallary Image</h4>
 													<div class="ga-border"></div>
-													<p class="text-muted text-center"><small>Photography</small></p>
+													<p class="text-center text-muted"><small>Photography</small></p>
 												</div>
 											</div>
 										</div>

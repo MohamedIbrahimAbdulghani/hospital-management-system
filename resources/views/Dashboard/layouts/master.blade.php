@@ -19,6 +19,7 @@
 			<!-- container -->
 			<div class="container-fluid">
 				@yield('page-header')
+				@include('partials.toast')
 				@yield('content')
 				@include('Dashboard.layouts.sidebar')
 				@include('Dashboard.layouts.models')

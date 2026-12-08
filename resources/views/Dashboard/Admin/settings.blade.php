@@ -6,8 +6,8 @@
 <div class="breadcrumb-header justify-content-between">
     <div class="my-auto">
         <div class="d-flex">
-            <h4 class="content-title mb-0 my-auto">{{ app()->getLocale() === 'ar' ? 'الإعدادات' : 'Settings' }}</h4>
-            <span class="text-muted mt-1 tx-13 mr-2 mb-0">/ {{ app()->getLocale() === 'ar' ? 'أرقام الطوارئ والاتصال' : 'Emergency & Contact Numbers' }}</span>
+            <h4 class="my-auto mb-0 content-title">{{ app()->getLocale() === 'ar' ? 'الإعدادات' : 'Settings' }}</h4>
+            <span class="mt-1 mb-0 mr-2 text-muted tx-13">/ {{ app()->getLocale() === 'ar' ? 'أرقام الطوارئ والاتصال' : 'Emergency & Contact Numbers' }}</span>
         </div>
     </div>
 </div>
@@ -18,8 +18,8 @@
     <div class="col-lg-8 col-xl-8 col-md-12 col-sm-12">
         <div class="card box-shadow-0">
             <div class="card-header border-bottom">
-                <h4 class="card-title mb-1">
-                    <i class="fas fa-phone-volume text-danger ml-1 mr-1"></i>
+                <h4 class="mb-1 card-title">
+                    <i class="ml-1 mr-1 fas fa-phone-volume text-danger"></i>
                     {{ app()->getLocale() === 'ar' ? 'إعدادات أرقام الطوارئ والخط الساخن للشريط العلوي' : 'Public Header Emergency & Hotline Settings' }}
                 </h4>
                 <p class="mb-0 text-muted tx-13">
@@ -28,11 +28,11 @@
                         : 'These numbers appear directly in the public sticky header utility bar for instant click-to-call.' }}
                 </p>
             </div>
-            <div class="card-body pt-3">
+            <div class="pt-3 card-body">
 
                 @if (session('status'))
                     <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <i class="fas fa-check-circle ml-1 mr-1"></i>
+                        <i class="ml-1 mr-1 fas fa-check-circle"></i>
                         {{ session('status') }}
                         <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
@@ -42,7 +42,7 @@
 
                 @if ($errors->any())
                     <div class="alert alert-danger">
-                        <ul class="mb-0 pr-3 pl-3">
+                        <ul class="pl-3 pr-3 mb-0">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
                             @endforeach
@@ -55,7 +55,7 @@
 
                     <div class="form-group">
                         <label class="form-label font-weight-bold text-danger">
-                            <i class="fas fa-ambulance ml-1 mr-1"></i>
+                            <i class="ml-1 mr-1 fas fa-ambulance"></i>
                             {{ app()->getLocale() === 'ar' ? 'رقم الطوارئ (24/7 Emergency Phone)' : 'Emergency Phone (24/7)' }}
                             <span class="text-danger">*</span>
                         </label>
@@ -76,7 +76,7 @@
 
                     <div class="form-group">
                         <label class="form-label font-weight-bold text-primary">
-                            <i class="fas fa-headset ml-1 mr-1"></i>
+                            <i class="ml-1 mr-1 fas fa-headset"></i>
                             {{ app()->getLocale() === 'ar' ? 'الخط الساخن والاستعلامات (Hotline Phone)' : 'Hotline Phone' }}
                             <span class="text-danger">*</span>
                         </label>
@@ -92,7 +92,7 @@
 
                     <div class="form-group">
                         <label class="form-label">
-                            <i class="fas fa-envelope ml-1 mr-1 text-info"></i>
+                            <i class="ml-1 mr-1 fas fa-envelope text-info"></i>
                             {{ app()->getLocale() === 'ar' ? 'البريد الإلكتروني للدعم' : 'Support Email' }}
                         </label>
                         <input
@@ -129,9 +129,9 @@
                         </div>
                     </div>
 
-                    <div class="form-group mb-0 mt-3 justify-content-end">
-                        <button type="submit" class="btn btn-primary px-4">
-                            <i class="fas fa-save ml-1 mr-1"></i>
+                    <div class="mt-3 mb-0 form-group justify-content-end">
+                        <button type="submit" class="px-4 btn btn-primary">
+                            <i class="ml-1 mr-1 fas fa-save"></i>
                             {{ app()->getLocale() === 'ar' ? 'حفظ التعديلات' : 'Save Changes' }}
                         </button>
                     </div>
