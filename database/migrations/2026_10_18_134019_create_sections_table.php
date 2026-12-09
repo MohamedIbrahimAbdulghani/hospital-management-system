@@ -22,6 +22,7 @@ return new class extends Migration
             $table->foreignId('section_id')->constrained('sections')->cascadeOnDelete();
             $table->string('locale')->index();
             $table->string('name');
+            $table->longText('description');
 
             $table->unique(['section_id', 'locale']);
         });

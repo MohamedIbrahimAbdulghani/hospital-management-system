@@ -2,6 +2,7 @@
 
 namespace App\Repositories\Doctors;
 
+use App\Models\Appointment;
 use App\Models\Doctor;
 use App\Models\Section;
 use App\Models\User;
@@ -22,10 +23,16 @@ class DoctorRepository implements DoctorRepositoryInterface {
     public function create()
     {
         $sections = Section::all();
-        return view('Dashboard.Doctors.create', compact('sections'));
+        $appointments = Appointment::all();
+        return view('Dashboard.Doctors.create', compact('sections', 'appointments'));
     }
     public function store($request)
     {
+            $days = Appointment::whereIn('id', $request->appointments)->get();
+
+            $appointmentsAr = $days->map(fn ($d) => $d->translate('ar')?->name)->filter()->implode('، ');
+            $appointmentsEn = $days->map(fn ($d) => $d->translate('en')?->name)->filter()->implode(', ');
+
         DB::beginTransaction();
         try {
             // insert in user
@@ -43,7 +50,8 @@ class DoctorRepository implements DoctorRepositoryInterface {
                 'price'        => $request->price,
                 'status'       => 1,
                 'name'         => $request->name,
-                'appointments' => implode(',', $request->appointments),
+                'ar'         => ['appointments' => $appointmentsAr],
+                'en'         => ['appointments' => $appointmentsEn],
             ]);
             // insert image (use UploadTrait())
             $this->verifyAndStoreImage($request, 'photo', 'doctors', 'upload_image', $doctor->id, Doctor::class);

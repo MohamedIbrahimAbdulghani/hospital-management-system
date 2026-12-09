@@ -40,6 +40,7 @@
 										<tr>
 											<th class=" border-bottom-0">#</th>
 											<th class=" border-bottom-0">{{ trans('doctors.doctor_name') }}</th>
+											<th class=" border-bottom-0">{{ trans('doctors.image') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.email') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.section') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.phone') }}</th>
@@ -56,6 +57,13 @@
                                         <tr>
                                             <td><?php echo $x++; ?></td>
                                             <td>{{$doctor->name}}</td>
+                                            <td>
+                                                @if($doctor->image)
+                                                    <img src="{{URL::asset('Dashboard/image/doctors/'.$doctor->image->file_name)}}" alt="Doctor Image" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                @else
+                                                    <img src="{{URL::asset('Dashboard/img/doctor_default.png')}}" alt="Doctor Image" style="width: 50px; height: 50px; border-radius: 50%;">
+                                                @endif
+                                            </td>
                                             <td>{{$doctor->user->email}}</td>
                                             <td>{{$doctor->section->name}}</td>
                                             <td>{{$doctor->user->phone}}</td>

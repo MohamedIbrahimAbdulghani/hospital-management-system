@@ -91,9 +91,8 @@
                             <div class="mb-3 col-md-5">
                                 <label>{{ trans('doctors.appointments') }}</label>
                                 <select multiple class="form-control" id="appointments" name="appointments[]" data-placeholder="-- حدد المواعيد --">
-                                    <option value="" selected disabled>------</option>
-                                    @foreach(['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'] as $day)
-                                        <option value="{{ $day }}" @selected(in_array($day, old('appointments', [])))>{{ $day }}</option>
+                                    @foreach($appointments as $day)
+                                        <option value="{{ $day->id }}" @selected(in_array($day->id, old('appointments', [])))>{{ $day->name }}</option>
                                     @endforeach
                                 </select>
                                 @error('appointments') <span class="invalid-msg">{{ $message }}</span> @enderror

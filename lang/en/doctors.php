@@ -30,6 +30,7 @@ return [
     'base_data' => 'Base Data',
     'work_data' => 'Work Data',
     'choose_profile_picture' => 'Choose Profile Picture',
+    'image' => 'Profile Picture',
 
 
     // Validation Messages

@@ -15,6 +15,8 @@ return [
     'Warning' => 'هل انت متاكد من عملية الحذف؟',
 
     'view_all_sections' => 'عرض جميع الأقسام',
+    'description_sections' => 'وصف القسم',
+    'description' => 'الوصف',
 
     // Validation Messages
     'name_required' => 'يرجى إدخال اسم القسم',

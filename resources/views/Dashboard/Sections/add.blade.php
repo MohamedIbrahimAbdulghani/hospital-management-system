@@ -14,6 +14,10 @@
                     <label for="exampleInputPassword1">{{trans('sections.name_sections')}}</label>
                     <input type="text" name="name" class="form-control">
                 </div>
+                <div class="modal-body">
+                    <label for="exampleInputPassword1">{{trans('sections.description')}}</label>
+                    <input type="text" name="description" class="form-control">
+                </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">{{trans('sections.Close')}}</button>
                     <button type="submit" class="btn btn-primary">{{trans('sections.submit')}}</button>

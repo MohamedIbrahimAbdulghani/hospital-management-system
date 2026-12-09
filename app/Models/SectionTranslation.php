@@ -8,5 +8,5 @@ class SectionTranslation extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['name'];
+    protected $guarded = [];
 }

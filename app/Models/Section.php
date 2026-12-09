@@ -17,7 +17,7 @@ class Section extends Model implements TranslatableContract
      *
      * @var array<int, string>
      */
-    public array $translatedAttributes = ['name'];
+    public array $translatedAttributes = ['name', 'description'];
 
     /**
      * Allow mass assignment for translatable arrays.

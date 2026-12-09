@@ -42,6 +42,7 @@
 										<tr>
 											<th class="wd-15p border-bottom-0">#</th>
 											<th class="wd-15p border-bottom-0">{{ trans('sections.name_sections') }}</th>
+											<th class="wd-15p border-bottom-0">{{ trans('sections.description_sections') }}</th>
 											<th class="wd-20p border-bottom-0">{{ trans('sections.created_at') }}</th>
 											<th class="wd-15p border-bottom-0">{{ trans('sections.Processes') }}</th>
 										</tr>
@@ -52,6 +53,7 @@
                                         <tr>
                                             <td><?php echo $x++; ?></td>
                                             <td>{{$section->name}}</td>
+                                            <td>{{ Str::limit($section->description, 42) }}</td>  {{-- This function to use limit of show char in desgin --}}
                                             <td>{{$section->created_at->diffForHumans()}}</td>
                                             <td>
                                                 <a class="modal-effect btn btn-sm btn-info" data-effect="effect-scale" data-toggle="modal" href="#editSection{{ $section->id }}"><i class="fa fa-edit"></i></a>

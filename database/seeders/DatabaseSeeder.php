@@ -20,7 +20,8 @@ class DatabaseSeeder extends Seeder
             PatientSeeder::class,
             ServiceSeeder::class,
             SiteSettingSeeder::class,
-            ImageSeeder::class,
+            // ImageSeeder::class,
+            AppointmentSeeder::class,
         ]);
     }
 }

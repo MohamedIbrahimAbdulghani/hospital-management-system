@@ -16,6 +16,7 @@ class SectionRepository implements SectionRepositoryInterface {
     {
         Section::create([
             'name' => $request->name,
+            'description' => $request->description,
         ]);
         session()->flash('add');
         return redirect()->route('admin.sections.index');
@@ -25,6 +26,7 @@ class SectionRepository implements SectionRepositoryInterface {
         $section = Section::findOrFail($request->id);
         $section->update([
             'name' => $request->name,
+            'description' => $request->description,
         ]);
         session()->flash('edit');
         return redirect()->route('admin.sections.index');
