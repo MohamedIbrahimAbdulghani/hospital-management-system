@@ -47,4 +47,13 @@ trait UploadTrait
 
         return $fileName;
     }
+
+        // This function to delete image
+        public function deleteAttachment($disk, $path, $id, $filename, $type) {
+            Storage::disk($disk)->delete($path);
+            Image::where('imageable_id', $id)
+            ->where('imageable_type', $type)
+            ->where('file_name', $filename)
+            ->delete();
+        }
 }

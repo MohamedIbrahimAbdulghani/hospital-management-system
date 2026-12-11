@@ -68,8 +68,8 @@ class DoctorController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request)
     {
-        return $this->doctorRepository->destroy($id);
+        return $this->doctorRepository->destroy($request);
     }
 }

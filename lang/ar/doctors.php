@@ -40,4 +40,7 @@ return [
     'id_exists' => 'الطبيب المحدد غير موجود',
 
     'add_success' => 'تم اضافة الطبيب بنجاح',
+    'delete_doctor_message' => 'تم حذف الطبيب بنجاح',
+    'update_success' => 'تم تعديل بيانات الطبيب بنجاح',
+    'delete_all_selected' => 'حذف جميع الاطباء المحددين',
 ];

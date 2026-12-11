@@ -40,4 +40,7 @@ return [
     'id_exists' => 'The selected doctor does not exist',
 
     'add_success' => 'Added Doctor Successful',
+    'delete_doctor_message' => 'Deleted Doctor Successful',
+    'update_success' => 'Updated Doctor Successful',
+    'delete_all_selected' => 'Delete All Selected',
 ];

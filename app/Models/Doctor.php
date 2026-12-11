@@ -42,7 +42,7 @@ class Doctor extends Model implements TranslatableContract
     protected function casts(): array
     {
         return [
-            'is_available' => 'boolean',
+            'status' => 'boolean',
             'consultation_fee' => 'decimal:2',
             'rating' => 'decimal:2',
             'experience_years' => 'integer',

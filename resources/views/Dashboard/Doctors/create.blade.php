@@ -45,7 +45,7 @@
                                 <label>{{ trans('doctors.doctor_name') }}</label>
                                 <div class="input-icon">
                                     <i class="fas fa-user"></i>
-                                    <input class="form-control" name="name" type="text" autocomplete="off" value="{{ old('name') }}">
+                                    <input class="form-control" name="name" type="text" autofocus autocomplete="off" value="{{ old('name') }}">
                                 </div>
                                 @error('name') <span class="invalid-msg">{{ $message }}</span> @enderror
                             </div>
