@@ -16,11 +16,11 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             SectionSeeder::class,
             DoctorSeeder::class,
+            ImageSeeder::class,
             HrStaffSeeder::class,
             PatientSeeder::class,
             ServiceSeeder::class,
             SiteSettingSeeder::class,
-            // ImageSeeder::class,
             AppointmentSeeder::class,
         ]);
     }

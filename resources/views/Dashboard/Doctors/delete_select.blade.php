@@ -5,25 +5,25 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">
-                    {{ trans('doctors.delete_select') }}</h5>
+                    {{ trans('doctors.delete_all_selected') }}</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-            <form action="{{ route('doctors.destroy', 'test') }}" method="post">
+            <form action="{{ route('admin.doctors.destroy', 'test') }}" method="post">
                 {{ method_field('delete') }}
                 {{ csrf_field() }}
                 <div class="modal-body">
-                    <h5>{{trans('sections_trans.Warning')}}</h5>
-                    <input type="hidden" value="1" name="page_id">
-                    @if($doctor->image)
-                        <input type="text" name="filename" value="{{$doctor->image->filename}}">
+                    <h5>{{trans('doctors.Warning')}}</h5>
+                    <input type="hidden" value="2" name="page_id">
+                    @if ($doctor->image)
+                        <input type="hidden" name="file_name" value="{{ $doctor->image->file_name }}">
                     @endif
-                    <input type="hidden" id="delete_select_id" name="delete_select_id" value=''>
+                    <input type="hidden" id="deleted_select_id" name="delete_select_id" value="">
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{trans('Dashboard/sections_trans.Close')}}</button>
-                    <button type="submit" class="btn btn-danger">{{trans('Dashboard/sections_trans.submit')}}</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">{{trans('doctors.Close')}}</button>
+                    <button type="submit" class="btn btn-danger">{{trans('doctors.delete')}}</button>
                 </div>
             </form>
         </div>

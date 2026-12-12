@@ -71,25 +71,36 @@ class DoctorRepository implements DoctorRepositoryInterface {
     public function update($request, $id) {
         return $request;
     }
+
     public function destroy($request) {
-        if($request->page_id == 1) {
-            if($request->file_name) {
-                $this->deleteAttachment('upload_image', 'doctors/' . $request->file_name, $request->id, $request->file_name, Doctor::class);
-            }
-            Doctor::destroy($request->id);
-            flash(trans('doctors.delete_doctor_message'))->success();
-            return redirect()->back();
+    if($request->page_id == 1) {
+        // مسح دكتور واحد
+        if($request->file_name) {
+            $this->deleteAttachment('upload_image', 'doctors/' . $request->file_name, $request->id, $request->file_name, Doctor::class);
+        }
+        $doctor = Doctor::findOrFail($request->id);
+        $user = $doctor->user;
+        $doctor->delete();
+        // $user?->delete();
+
+        flash(trans('doctors.delete_doctor_message'))->success();
+        return redirect()->back();
         } else {
-            // delete selector doctor
+            // مسح مجموعة دكاترة
             $delete_select_id = explode(',', $request->delete_select_id);
 
             foreach($delete_select_id as $ids_doctors) {
                 $doctor = Doctor::findOrFail($ids_doctors);
                 if($doctor->image) {
+                    // delete image (use UploadTrait())
                     $this->deleteAttachment('upload_image','doctors/'.$doctor->image->file_name,$ids_doctors,$doctor->image->file_name, Doctor::class);
                 }
+
+                $user = $doctor->user;
+                $doctor->delete();
+                // $user?->delete();
             }
-            Doctor::destroy($delete_select_id);
+
             flash(trans('doctors.delete_all_selected'))->success();
             return redirect()->back();
         }

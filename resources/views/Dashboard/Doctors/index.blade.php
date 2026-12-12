@@ -22,6 +22,10 @@
     <div class="d-flex my-xl-auto right-content">
         <div class="pr-1 mb-3 mb-xl-0">
             <a href="{{ route('admin.doctors.create') }}" class="ml-2 btn btn-primary"><i class="ml-1 mdi mdi-plus"></i>{{ trans('doctors.add_doctor') }}</a>
+            <button type="button" class="btn btn-danger d-none" id="btn_delete_all">
+                <i class="mdi mdi-delete"></i> {{ trans('doctors.delete_all_selected') }}
+            </button>
+
         </div>
     </div>
 </div>
@@ -39,6 +43,9 @@
 									<thead>
 										<tr>
 											<th class=" border-bottom-0">#</th>
+											<th class=" border-bottom-0">
+                                                <input type="checkbox" id="select_all" name="select_all" />
+                                            </th>
 											<th class=" border-bottom-0">{{ trans('doctors.doctor_name') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.image') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.email') }}</th>
@@ -56,6 +63,9 @@
                                     @foreach($doctors as $doctor)
                                         <tr>
                                             <td><?php echo $x++; ?></td>
+                                            <td>
+                                                <input type="checkbox" class="delete_select" name="delete_select" value="{{ $doctor->id }}">
+                                            </td>
                                             <td>{{$doctor->name}}</td>
                                             <td>
                                                 @if($doctor->image)
@@ -86,6 +96,7 @@
                                         </tr>
                                         @include('Dashboard.Doctors.edit')
                                         @include('Dashboard.Doctors.delete')
+                                        @include('Dashboard.Doctors.delete_select')
                                         @endforeach
 										</tbody>
 									</table>
@@ -122,4 +133,37 @@
 {{-- Internal Notify Flash Js Messages --}}
 <script src="{{URL::asset('Dashboard/plugins/notify/js/notifIt.js')}}"></script>
 <script src="{{URL::asset('Dashboard/plugins/notify/js/notifit-custom.js')}}"></script>
+
+<script>
+    $(function () {
+        // نظهر الزرار بس لما يكون فيه دكتور معلّم
+        function refreshButton() {
+            $('#btn_delete_all').toggleClass('d-none', $('.delete_select:checked').length === 0);
+        }
+
+        $('#select_all').on('click', function () {
+            $('.delete_select').prop('checked', this.checked);
+            refreshButton();
+        });
+
+        $(document).on('change', '.delete_select', function () {
+            var all = $('.delete_select').length === $('.delete_select:checked').length;
+            $('#select_all').prop('checked', all);
+            refreshButton();
+        });
+
+        // لما تدوس الزرار: نجمع الأرقام ونفتح نافذة التأكيد
+        $('#btn_delete_all').on('click', function () {
+            var selected = [];
+            $('.delete_select:checked').each(function () {
+                selected.push(this.value);
+            });
+
+            if (selected.length > 0) {
+                $('#deleted_select_id').val(selected.join(','));
+                $('#delete_select').modal('show');
+            }
+        });
+    });
+</script>
 @endsection

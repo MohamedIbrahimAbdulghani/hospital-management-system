@@ -15,6 +15,8 @@ return [
     'submit' => 'Submit',
     'Close' => 'Close',
     'Warning' => 'Are you sure you want to delete?',
+    'delete' => 'Delete',
+    'edit' => 'Edit',
 
     'email' => 'Email',
     'section' => 'Section',
