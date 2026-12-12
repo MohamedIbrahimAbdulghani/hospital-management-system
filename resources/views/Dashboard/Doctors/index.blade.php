@@ -52,7 +52,6 @@
 											<th class=" border-bottom-0">{{ trans('doctors.section') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.phone') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.appointments') }}</th>
-											<th class=" border-bottom-0">{{ trans('doctors.consultation_fee') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.status') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.created_at') }}</th>
 											<th class=" border-bottom-0">{{ trans('doctors.Processes') }}</th>
@@ -77,8 +76,7 @@
                                             <td>{{$doctor->user->email}}</td>
                                             <td>{{$doctor->section->name}}</td>
                                             <td>{{$doctor->user->phone}}</td>
-                                            <td>{{$doctor->appointments}}</td>
-                                            <td>{{$doctor->price}}</td>
+                                            <td>{{ $doctor->appointments->pluck('name')->implode(' - ') }}</td>
                                             <td class="text-nowrap">
                                                 <div style="display: inline-flex; align-items: center; gap: 6px;">
                                                     <span class="bg-{{ $doctor->status ? 'success' : 'danger' }}"
@@ -90,8 +88,16 @@
                                             </td>
                                             <td>{{$doctor->created_at->diffForHumans()}}</td>
                                             <td>
-                                                <a class="modal-effect btn btn-sm btn-info" data-effect="effect-scale" data-toggle="modal" href="#editDoctor{{ $doctor->id }}"><i class="fa fa-edit"></i></a>
-                                                <a class="modal-effect btn btn-sm btn-danger" data-effect="effect-scale" data-toggle="modal" href="#deleteDoctor{{ $doctor->id }}"><i class="fa fa-trash"></i></a>
+                                                <div class="dropdown">
+                                                    <button aria-expanded="false" aria-haspopup="true" class="btn ripple btn-outline-primary btn-sm" data-toggle="dropdown" type="button">{{trans('doctors.Processes')}}<i class="mr-1 fas fa-caret-down"></i></button>
+
+                                                    <div class="dropdown-menu tx-13">
+                                                        <a class="dropdown-item" data-effect="effect-scale" data-toggle="modal"  href="#editDoctor{{ $doctor->id }}"><i style="color: #0ba360" class="text-success ti-user"></i>&nbsp;&nbsp; {{ trans('doctors.edit_data') }}</a>
+                                                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#delete{{$doctor->id}}"><i   class="text-primary ti-key"></i>&nbsp;&nbsp;{{ trans('doctors.change_password') }}</a>
+                                                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#delete{{$doctor->id}}"><i   class="text-warning ti-back-right"></i>&nbsp;&nbsp; {{ trans('doctors.change_status') }}</a>
+                                                        <a class="dropdown-item" data-effect="effect-scale" data-toggle="modal"  href="#deleteDoctor{{ $doctor->id }}"><i   class="text-danger ti-trash"></i>&nbsp;&nbsp;{{ trans('doctors.delete_data') }} </a>
+                                                    </div>
+                                                </div>
                                             </td>
                                         </tr>
                                         @include('Dashboard.Doctors.edit')

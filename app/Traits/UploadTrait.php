@@ -50,7 +50,10 @@ trait UploadTrait
 
         // This function to delete image
         public function deleteAttachment($disk, $path, $id, $filename, $type) {
-            Storage::disk($disk)->delete($path);
+            if ($filename !== 'doctor_default.png') {
+                Storage::disk($disk)->delete($path);
+            }
+
             Image::where('imageable_id', $id)
             ->where('imageable_type', $type)
             ->where('file_name', $filename)

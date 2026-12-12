@@ -45,4 +45,8 @@ return [
     'delete_doctor_message' => 'Deleted Doctor Successful',
     'update_success' => 'Updated Doctor Successful',
     'delete_all_selected' => 'Delete All Selected',
+    'delete_data' => 'Delete Data',
+    'edit_data' => 'Edit Data',
+    'change_password' => 'Change The Password',
+    'change_status' => 'Change The Status',
 ];

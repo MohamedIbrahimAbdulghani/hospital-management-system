@@ -19,13 +19,11 @@ return new class extends Migration
 
             $table->string('license_number', 50)->unique()->nullable();
             $table->unsignedSmallInteger('experience_years')->default(0);
-            $table->decimal('price', 8, 2)->default(0.00);
             $table->decimal('rating', 3, 2)->default(5.00);
             $table->boolean('status')->default(true);
             $table->unsignedInteger('sort_order')->default(0);
 
             $table->timestamps();
-            $table->softDeletes();
         });
 
         // To Create doctor's translations table in database
@@ -36,7 +34,6 @@ return new class extends Migration
             $table->string('name')->nullable();
             $table->string('title')->nullable();
             $table->text('bio')->nullable();
-            $table->string('appointments');
 
             $table->unique(['doctor_id', 'locale']);
         });

@@ -45,4 +45,8 @@ return [
     'delete_doctor_message' => 'تم حذف الطبيب بنجاح',
     'update_success' => 'تم تعديل بيانات الطبيب بنجاح',
     'delete_all_selected' => 'حذف جميع الاطباء المحددين',
+    'delete_data' => 'حذف البيانات',
+    'edit_data' => 'تعديل البيانات',
+    'change_password' => 'تغير كلمة المرور',
+    'change_status' => 'تغير الحالة',
 ];

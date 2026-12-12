@@ -78,7 +78,7 @@
 
                         <div class="mt-3 section-title"><i class="fas fa-stethoscope"></i> {{ trans('doctors.work_data') }}</div>
                         <div class="row">
-                            <div class="mb-3 col-md-4">
+                            <div class="mb-3 col-md-6">
                                 <label>{{ trans('doctors.section') }}</label>
                                 <select name="section_id" class="form-control select2-single">
                                     <option value="" selected disabled>------</option>
@@ -88,7 +88,7 @@
                                 </select>
                                 @error('section_id') <span class="invalid-msg">{{ $message }}</span> @enderror
                             </div>
-                            <div class="mb-3 col-md-5">
+                            <div class="mb-3 col-md-6">
                                 <label>{{ trans('doctors.appointments') }}</label>
                                 <select multiple class="form-control" id="appointments" name="appointments[]" data-placeholder="-- حدد المواعيد --">
                                     @foreach($appointments as $day)
@@ -96,14 +96,6 @@
                                     @endforeach
                                 </select>
                                 @error('appointments') <span class="invalid-msg">{{ $message }}</span> @enderror
-                            </div>
-                            <div class="mb-3 col-md-3">
-                                <label>{{ trans('doctors.price') }}</label>
-                                <div class="input-icon">
-                                    <i class="fas fa-coins"></i>
-                                    <input class="form-control" name="price" type="text" value="{{ old('price', '0.00') }}">
-                                </div>
-                                @error('price') <span class="invalid-msg">{{ $message }}</span> @enderror
                             </div>
                         </div>
 

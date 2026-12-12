@@ -8,12 +8,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class Doctor extends Model implements TranslatableContract
 {
-    use HasFactory, SoftDeletes, Translatable;
+    use HasFactory, Translatable;
 
     /**
      * The attributes that are translatable via Astrotomic.
@@ -24,7 +23,6 @@ class Doctor extends Model implements TranslatableContract
         'name',
         'title',
         'bio',
-        'appointments',
     ];
 
     /**
@@ -107,6 +105,11 @@ class Doctor extends Model implements TranslatableContract
     public function image(): MorphOne
     {
         return $this->morphOne(Image::class, 'imageable');
+    }
+
+    public function appointments()
+    {
+        return $this->belongsToMany(Appointment::class, 'appointment_doctors')->withTimestamps();
     }
 
 }

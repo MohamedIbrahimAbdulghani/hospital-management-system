@@ -47,7 +47,6 @@ class DoctorRepository implements DoctorRepositoryInterface {
             $doctor = Doctor::create([
                 'user_id'      => $user->id,
                 'section_id'   => $request->section_id,
-                'price'        => $request->price,
                 'status'       => 1,
                 'name'         => $request->name,
                 'ar'         => ['appointments' => $appointmentsAr],
@@ -81,26 +80,23 @@ class DoctorRepository implements DoctorRepositoryInterface {
         $doctor = Doctor::findOrFail($request->id);
         $user = $doctor->user;
         $doctor->delete();
-        // $user?->delete();
+        $user?->delete();
 
         flash(trans('doctors.delete_doctor_message'))->success();
         return redirect()->back();
         } else {
             // مسح مجموعة دكاترة
             $delete_select_id = explode(',', $request->delete_select_id);
-
             foreach($delete_select_id as $ids_doctors) {
                 $doctor = Doctor::findOrFail($ids_doctors);
                 if($doctor->image) {
                     // delete image (use UploadTrait())
                     $this->deleteAttachment('upload_image','doctors/'.$doctor->image->file_name,$ids_doctors,$doctor->image->file_name, Doctor::class);
                 }
-
                 $user = $doctor->user;
                 $doctor->delete();
-                // $user?->delete();
+                $user?->delete();
             }
-
             flash(trans('doctors.delete_all_selected'))->success();
             return redirect()->back();
         }
