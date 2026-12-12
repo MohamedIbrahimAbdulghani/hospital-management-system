@@ -10,8 +10,15 @@
     <div class="main-sidemenu">
         <div class="clearfix app-sidebar__user">
             <div class="dropdown user-pro-body">
+                @php
+                    // لو المستخدم دكتور وله صورة، نعرضها، وإلا نعرض الصورة الثابتة
+                    $doctorImage = auth()->user()->doctor?->image;
+                    $avatar = $doctorImage
+                        ? URL::asset('Dashboard/image/doctors/' . $doctorImage->file_name)
+                        : URL::asset('Dashboard/img/faces/6.jpg');
+                @endphp
                 <div class="">
-                    <img alt="user-img" class="avatar avatar-xl brround" src="{{URL::asset('Dashboard/img/faces/6.jpg')}}"><span class="avatar-status profile-status bg-green"></span>
+                    <img alt="user-img" class="avatar avatar-xl brround" style="object-fit: cover;" src="{{ $avatar }}"><span class="avatar-status profile-status bg-green"></span>
                 </div>
                 <div class="user-info">
                     <h4 class="mt-3 mb-0 font-weight-semibold">{{auth()->user()->name}}</h4>

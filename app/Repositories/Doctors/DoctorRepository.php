@@ -28,11 +28,6 @@ class DoctorRepository implements DoctorRepositoryInterface {
     }
     public function store($request)
     {
-            $days = Appointment::whereIn('id', $request->appointments)->get();
-
-            $appointmentsAr = $days->map(fn ($d) => $d->translate('ar')?->name)->filter()->implode('، ');
-            $appointmentsEn = $days->map(fn ($d) => $d->translate('en')?->name)->filter()->implode(', ');
-
         DB::beginTransaction();
         try {
             // insert in user
@@ -49,9 +44,11 @@ class DoctorRepository implements DoctorRepositoryInterface {
                 'section_id'   => $request->section_id,
                 'status'       => 1,
                 'name'         => $request->name,
-                'ar'         => ['appointments' => $appointmentsAr],
-                'en'         => ['appointments' => $appointmentsEn],
             ]);
+
+             // insert appointments in the pivot table
+            $doctor->appointments()->sync($request->appointments ?? []);
+
             // insert image (use UploadTrait())
             $this->verifyAndStoreImage($request, 'photo', 'doctors', 'upload_image', $doctor->id, Doctor::class);
             DB::commit();
