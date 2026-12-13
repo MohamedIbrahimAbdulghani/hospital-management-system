@@ -62,10 +62,53 @@ class DoctorRepository implements DoctorRepositoryInterface {
         }
     }
     public function edit($id) {
-
+        $doctor = Doctor::findOrFail($id);
+        $sections = Section::all();
+        $appointments = Appointment::all();
+        return view('Dashboard.Doctors.edit', compact('doctor', 'sections', 'appointments'));
     }
     public function update($request, $id) {
-        return $request;
+        DB::beginTransaction();
+        try {
+            $doctor = Doctor::findOrFail($id);
+
+            // update user
+            $userData = [
+                'name'  => $request->name,
+                'email' => $request->email,
+                'phone' => $request->phone,
+            ];
+            // الباسورد بيتغير بس لو اتكتب
+            if ($request->filled('password')) {
+                $userData['password'] = Hash::make($request->password);
+            }
+            $doctor->user->update($userData);
+
+            // update doctor
+            $doctor->update([
+                'section_id' => $request->section_id,
+                'name'       => $request->name,
+            ]);
+            // update appointments in the pivot table
+            $doctor->appointments()->sync($request->appointments ?? []);
+            // update image (use UploadTrait()) بس لو رفع صورة جديدة
+            if ($request->hasFile('photo')) {
+                $oldImage = $doctor->image;
+                $this->verifyAndStoreImage($request, 'photo', 'doctors', 'upload_image', $doctor->id, Doctor::class);
+                // نمسح الصورة القديمة بعد ما الجديدة اتحفظت
+                if ($oldImage) {
+                    $this->deleteAttachment('upload_image', 'doctors/' . $oldImage->file_name, $doctor->id, $oldImage->file_name, Doctor::class);
+                }
+            }
+            DB::commit();
+            flash(trans('doctors.update_success'))->success();
+            return redirect()->back();
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            flash($e->getMessage())->error()->important();
+            return redirect()->back()->withInput();
+        }
     }
 
     public function destroy($request) {
@@ -98,4 +141,33 @@ class DoctorRepository implements DoctorRepositoryInterface {
             return redirect()->back();
         }
     }
+
+    public function update_password($request) {
+        $doctor = Doctor::findOrFail($request->id);
+        $doctor->user->update([
+            'password' => Hash::make($request->password)
+        ]);
+        flash(trans('doctors.password_updated'))->success();
+        return redirect()->back();
+    }
+
+    public function change_status($id) {
+        DB::beginTransaction();
+        try {
+            $doctor = Doctor::findOrFail($id);
+
+            // نقلب الحالة: متاح <-> غير متاح
+            $doctor->update(['status' => ! $doctor->status]);
+
+            DB::commit();
+            flash(trans('doctors.change_status_success'))->success();
+            return redirect()->back();
+
+        } catch (\Exception $e) {
+            DB::rollBack();
+            flash($e->getMessage())->error()->important();
+            return redirect()->back();
+        }
+    }
+
 }

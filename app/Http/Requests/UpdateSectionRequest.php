@@ -2,43 +2,48 @@
 
 namespace App\Http\Requests;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Validation\Rule;
 
 class UpdateSectionRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
         return true;
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
         return [
-            'id' => 'required|exists:sections,id',
-            'name' => 'required|string|max:255|unique:section_translations,name,' . $this->id . ',section_id',
+            'id' => ['required', Rule::exists('sections', 'id')],
+            'name' => [
+                'required', 'string', 'max:255',
+                Rule::unique('section_translations', 'name')
+                    ->where('locale', app()->getLocale())
+                    ->ignore($this->id, 'section_id'),
+            ],
+            'description' => ['required', 'string'],
         ];
     }
 
-    /**
-     * Custom validation error messages.
-     *
-     * @return array<string, string>
-     */
     public function messages(): array
     {
         return [
-            'name.required' => trans('sections.name_required'),
-            'name.unique' => trans('sections.name_unique'),
-            'id.required' => trans('sections.id_required'),
-            'id.exists' => trans('sections.id_exists'),
+            'id.required'          => trans('sections.id_required'),
+            'id.exists'            => trans('sections.id_exists'),
+            'name.required'        => trans('sections.name_required'),
+            'name.unique'          => trans('sections.name_unique'),
+            'name.max'             => trans('sections.name_max'),
+            'description.required' => trans('sections.description_required'),
         ];
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        flash($validator->errors()->first())->error()->important();
+
+        throw new HttpResponseException(redirect()->back());
     }
 }

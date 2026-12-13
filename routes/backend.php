@@ -34,6 +34,9 @@ Route::group([
             Route::resource('sections', SectionController::class);
             // إدارة الأطباء
             Route::resource('doctors', DoctorController::class);
+
+            Route::post('doctors/{doctor}/change_status', [DoctorController::class, 'change_status'])->name('doctors.change_status');
+            Route::post('doctors/{doctor}/update_password', [DoctorController::class, 'update_password'])->name('doctors.update_password');
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

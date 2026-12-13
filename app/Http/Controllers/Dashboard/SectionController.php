@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreSectionRequest;
 use App\Http\Requests\UpdateSectionRequest;
+use App\Http\Requests\DestroySectionRequest;
 use App\Repositories\Sections\SectionRepositoryInterface;
 
 class SectionController extends Controller
@@ -44,7 +45,7 @@ class SectionController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return $this->sectionRepository->show($id);
     }
 
     /**
@@ -66,7 +67,7 @@ class SectionController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Request $request)
+    public function destroy(DestroySectionRequest $request)
     {
         return $this->sectionRepository->destroy($request);
     }

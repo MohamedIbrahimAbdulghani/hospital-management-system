@@ -15,13 +15,13 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             AdminSeeder::class,
             SectionSeeder::class,
+            AppointmentSeeder::class,
             DoctorSeeder::class,
             ImageSeeder::class,
             HrStaffSeeder::class,
             PatientSeeder::class,
             ServiceSeeder::class,
             SiteSettingSeeder::class,
-            AppointmentSeeder::class,
         ]);
     }
 }

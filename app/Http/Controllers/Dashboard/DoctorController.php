@@ -8,6 +8,10 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Doctor;
 use App\Repositories\Doctors\DoctorRepositoryInterface;
+use App\Http\Requests\DestroyDoctorRequest;
+use App\Http\Requests\StoreDoctorRequest;
+use App\Http\Requests\UpdateDoctorRequest;
+use App\Http\Requests\UpdatePasswordRequest;
 
 class DoctorController extends Controller
 {
@@ -36,7 +40,7 @@ class DoctorController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreDoctorRequest  $request)
     {
         return $this->doctorRepository->store($request);
     }
@@ -54,13 +58,13 @@ class DoctorController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        return $this->doctorRepository->edit($id);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateDoctorRequest  $request, string $id)
     {
         return $this->doctorRepository->update($request, $id);
     }
@@ -68,8 +72,21 @@ class DoctorController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Request $request)
+    public function destroy(DestroyDoctorRequest $request)
     {
         return $this->doctorRepository->destroy($request);
+    }
+
+    /**
+     * Update the password of the specified resource in storage.
+     */
+    public function update_password(UpdatePasswordRequest $request)
+    {
+        return $this->doctorRepository->update_password($request);
+    }
+
+    public function change_status($id)
+    {
+        return $this->doctorRepository->change_status($id);
     }
 }

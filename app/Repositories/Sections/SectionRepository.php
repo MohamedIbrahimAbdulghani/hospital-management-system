@@ -5,36 +5,64 @@ namespace App\Repositories\Sections;
 use App\Repositories\Sections\SectionRepositoryInterface;
 use App\Models\Section;
 
-
 class SectionRepository implements SectionRepositoryInterface {
+
     public function index()
     {
         $sections = Section::all();
         return view('Dashboard.Sections.index', compact('sections'));
     }
+
+    public function show($id)
+    {
+        $section = Section::with(['doctors.user', 'doctors.appointments'])->findOrFail($id);
+        $doctors = $section->doctors;
+        return view('Dashboard.Sections.show_doctors', compact('doctors', 'section'));
+    }
+
     public function store($request)
     {
-        Section::create([
-            'name' => $request->name,
-            'description' => $request->description,
-        ]);
-        session()->flash('add');
-        return redirect()->route('admin.sections.index');
+        try {
+            Section::create([
+                'name'        => $request->name,
+                'description' => $request->description,
+            ]);
+            flash(trans('sections.add_success'))->success();
+            return redirect()->route('admin.sections.index');
+        }
+        catch (\Exception $e) {
+            flash($e->getMessage())->error()->important();
+            return redirect()->back()->withInput();
+        }
     }
+
     public function update($request)
     {
-        $section = Section::findOrFail($request->id);
-        $section->update([
-            'name' => $request->name,
-            'description' => $request->description,
-        ]);
-        session()->flash('edit');
-        return redirect()->route('admin.sections.index');
+        try {
+            $section = Section::findOrFail($request->id);
+            $section->update([
+                'name'        => $request->name,
+                'description' => $request->description,
+            ]);
+            flash(trans('sections.update_success'))->success();
+            return redirect()->route('admin.sections.index');
+        }
+        catch (\Exception $e) {
+            flash($e->getMessage())->error()->important();
+            return redirect()->back()->withInput();
+        }
     }
+
     public function destroy($request)
     {
-        Section::findOrFail($request->id)->delete();
-        session()->flash('delete');
-        return redirect()->route('admin.sections.index');
+        try {
+            Section::findOrFail($request->id)->delete();
+            flash(trans('sections.delete_success'))->success();
+            return redirect()->route('admin.sections.index');
+        }
+        catch (\Exception $e) {
+            flash($e->getMessage())->error()->important();
+            return redirect()->back();
+        }
     }
 }

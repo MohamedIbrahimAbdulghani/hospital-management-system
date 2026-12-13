@@ -3,6 +3,8 @@
     {{ trans('sections.view_all_sections') }}
 @stop
 @section('css')
+    {{-- Internal Notify Flash Js Messages --}}
+    <link href="{{URL::asset('Dashboard/plugins/notify/css/notifIt.css')}}" rel="stylesheet"/>
 <!-- Internal Data table css -->
 <link href="{{URL::asset('Dashboard/plugins/datatable/css/dataTables.bootstrap4.min.css')}}" rel="stylesheet" />
 <link href="{{URL::asset('Dashboard/plugins/datatable/css/buttons.bootstrap4.min.css')}}" rel="stylesheet">
@@ -52,7 +54,7 @@
                                     @foreach($sections as $section)
                                         <tr>
                                             <td><?php echo $x++; ?></td>
-                                            <td>{{$section->name}}</td>
+                                            <td><a href="{{ route('admin.sections.show', $section->id) }}">{{ $section->name }}</a></td>
                                             <td>{{ Str::limit($section->description, 42) }}</td>  {{-- This function to use limit of show char in desgin --}}
                                             <td>{{$section->created_at->diffForHumans()}}</td>
                                             <td>

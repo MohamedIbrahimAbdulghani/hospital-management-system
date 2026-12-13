@@ -10,4 +10,6 @@ interface DoctorRepositoryInterface {
     public function edit($id);
     public function update($request, $id);
     public function destroy($request);
+    public function update_password($request);
+    public function change_status($id);
 }
