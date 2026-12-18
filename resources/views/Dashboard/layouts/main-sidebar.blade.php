@@ -59,19 +59,15 @@
                     <li><a class="slide-item" href="{{ url('/' . $page='product-cart') }}">{{ __('main-sidebar.cart') }}</a></li> -->
                 </ul>
             </li>
-            <li class="side-item side-item-category">{{ __('main-sidebar.category_web_apps') }}</li>
+            <li class="side-item side-item-category">{{ __('main-sidebar.services') }}</li>
             <li class="slide">
                 <a class="side-menu__item" data-toggle="slide" href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M4 12c0 4.08 3.06 7.44 7 7.93V4.07C7.05 4.56 4 7.92 4 12z" opacity=".3"/><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86zm2-15.86c1.03.13 2 .45 2.87.93H13v-.93zM13 7h5.24c.25.31.48.65.68 1H13V7zm0 3h6.74c.08.33.15.66.19 1H13v-1zm0 9.93V19h2.87c-.87.48-1.84.8-2.87.93zM18.24 17H13v-1h5.92c-.2.35-.43.69-.68 1zm1.5-3H13v-1h6.93c-.04.34-.11.67-.19 1z"/></svg><span class="side-menu__label">{{ __('main-sidebar.apps') }}</span><i class="angle fe fe-chevron-down"></i></a>
                 <ul class="slide-menu">
-                    <li><a class="slide-item" href="{{ url('/' . $page='cards') }}">{{ __('main-sidebar.cards') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='darggablecards') }}">{{ __('main-sidebar.draggable_cards') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='rangeslider') }}">{{ __('main-sidebar.range_slider') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='calendar') }}">{{ __('main-sidebar.calendar') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='contacts') }}">{{ __('main-sidebar.contacts') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='image-compare') }}">{{ __('main-sidebar.image_compare') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='notification') }}">{{ __('main-sidebar.notification') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='widget-notification') }}">{{ __('main-sidebar.widget_notification') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='treeview') }}">{{ __('main-sidebar.treeview') }}</a></li>
+                    <li><a class="slide-item" href="{{ route('admin.services.index') }}">{{ __('main-sidebar.service') }}</a></li>
+                    <li><a class="slide-item" href="{{ url('/' . $page='rangeslider') }}">{{ __('main-sidebar.group_services') }}</a></li>
+                    <li><a class="slide-item" href="{{ url('/' . $page='calendar') }}">{{ __('main-sidebar.insurance_company') }}</a></li>
+                    <li><a class="slide-item" href="{{ url('/' . $page='contacts') }}">{{ __('main-sidebar.ambulance') }}</a></li>
+                    <li><a class="slide-item" href="{{ url('/' . $page='image-compare') }}">{{ __('main-sidebar.ambulance_calls') }}</a></li>
                 </ul>
             </li>
             <li class="slide">

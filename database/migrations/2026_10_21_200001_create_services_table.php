@@ -14,9 +14,8 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->string('icon')->nullable(); // FontAwesome icon class e.g. fa-briefcase-medical
-            $table->unsignedInteger('sort_order')->default(0);
-            $table->boolean('status')->default(true);
+            $table->decimal('price', '8', '2');
+            $table->boolean('status')->default(1);
             $table->timestamps();
         });
 
@@ -24,7 +23,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('service_id')->constrained('services')->cascadeOnDelete();
             $table->string('locale')->index();
-            $table->string('title');
+            $table->string('name')->unique();
             $table->text('description')->nullable();
 
             $table->unique(['service_id', 'locale']);

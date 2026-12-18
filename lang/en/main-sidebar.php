@@ -151,4 +151,12 @@ return [
     'level01' => 'Level01',
     'level02' => 'Level02',
 
+
+    'services' => 'Services',
+    'service' => 'Single Service',
+    'group_services' => 'Service Groups',
+    'insurance_company' => 'Insurance Company',
+    'ambulance' => 'Ambulance',
+    'ambulance_calls' => 'Ambulance Calls',
+
 ];

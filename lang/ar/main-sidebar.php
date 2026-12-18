@@ -151,4 +151,12 @@ return [
     'level01' => 'مستوى 01',
     'level02' => 'مستوى 02',
 
+    'services' => 'الخدمات',
+    'service' => 'خدمة مفردة',
+    'group_services' => 'مجموعة خدمات',
+    'insurance_company' => 'شركة التأمين',
+    'ambulance' => 'الاسعاف',
+    'ambulance_calls' => 'مكالمات الاسعاف',
+
+
 ];

@@ -14,92 +14,106 @@ class ServiceSeeder extends Seeder
     {
         $services = [
             [
-                'icon' => 'fa-calendar-check',
-                'sort_order' => 1,
+                'price' => 500.00,
                 'status' => true,
+
                 'ar' => [
-                    'title' => 'العيادات الخارجية التخصصية',
+                    'name' => 'العيادات الخارجية التخصصية',
                     'description' => 'حجز مسبق مع كبار الاستشاريين في كافة التخصصات الدقيقة مع تنظيم ذكي للمواعيد وتقليل فترات الانتظار.',
                 ],
+
                 'en' => [
-                    'title' => 'Specialist Outpatient Clinics',
-                    'description' => 'Seamless consultations with renowned senior consultants across medical subspecialties with zero queues.',
+                    'name' => 'Specialist Outpatient Clinics',
+                    'description' => 'Seamless consultations with renowned senior consultants across medical subspecialties with smart appointment scheduling and reduced waiting times.',
                 ],
             ],
+
             [
-                'icon' => 'fa-vial-circle-check',
-                'sort_order' => 2,
+                'price' => 350.00,
                 'status' => true,
+
                 'ar' => [
-                    'title' => 'المختبرات والتحاليل الفورية',
+                    'name' => 'المختبرات والتحاليل الفورية',
                     'description' => 'فحوصات مخبرية وجينية دقيقة تصدر نتائجها رقمياً في ملف المريض فور اعتمادها مع تنبيه فوري.',
                 ],
+
                 'en' => [
-                    'title' => 'Point-of-Care Laboratory',
-                    'description' => 'Accredited pathology and automated molecular diagnostics publishing results directly to your digital record.',
+                    'name' => 'Point-of-Care Laboratory',
+                    'description' => 'Accurate laboratory and genetic tests with results published directly to the patient digital medical record as soon as they are approved.',
                 ],
             ],
+
             [
-                'icon' => 'fa-bed-pulse',
-                'sort_order' => 3,
+                'price' => 5000.00,
                 'status' => true,
+
                 'ar' => [
-                    'title' => 'العناية المركزة ICU و CCU',
+                    'name' => 'العناية المركزة ICU و CCU',
                     'description' => 'أسرّة مجهزة بأحدث أجهزة دعم ومراقبة المؤشرات الحيوية تحت إشراف أطباء العناية الحرجة على مدار الساعة.',
                 ],
+
                 'en' => [
-                    'title' => 'Intensive & Critical Care',
-                    'description' => 'State-of-the-art hemodynamic monitoring and advanced life support led by 24/7 dedicated intensivists.',
+                    'name' => 'Intensive & Critical Care',
+                    'description' => 'Fully equipped beds with advanced life-support systems and vital signs monitoring, supervised by critical care specialists around the clock.',
                 ],
             ],
+
             [
-                'icon' => 'fa-x-ray',
-                'sort_order' => 4,
+                'price' => 1200.00,
                 'status' => true,
+
                 'ar' => [
-                    'title' => 'الأشعة والتصوير التشخيصي الرقمي',
+                    'name' => 'الأشعة والتصوير التشخيصي الرقمي',
                     'description' => 'أجهزة رنين مغناطيسي 3T وأشعة مقطعية عالية السرعة وموجات فوق صوتية لتشخيص أدق التفاصيل بأمان.',
                 ],
+
                 'en' => [
-                    'title' => 'Diagnostic Imaging & Radiology',
-                    'description' => 'Ultra-high-field 3T MRI, low-dose multi-slice CT scans, and advanced 4D ultrasound imaging.',
+                    'name' => 'Diagnostic Imaging & Radiology',
+                    'description' => 'Advanced 3T MRI scanners, high-speed CT scanners, and ultrasound systems for accurate and safe diagnosis.',
                 ],
             ],
+
             [
-                'icon' => 'fa-hospital-user',
-                'sort_order' => 5,
+                'price' => 8000.00,
                 'status' => true,
+
                 'ar' => [
-                    'title' => 'جراحة اليوم الواحد والمناظير',
+                    'name' => 'جراحة اليوم الواحد والمناظير',
                     'description' => 'عمليات جراحية دقيقة بأحدث تقنيات المناظير تتيح للمريض التعافي ومغادرة المستشفى في نفس اليوم بأمان.',
                 ],
+
                 'en' => [
-                    'title' => 'Day Surgery & Laparoscopy',
-                    'description' => 'Minimally invasive laparoscopic and robotic surgical interventions enabling safe same-day recovery.',
+                    'name' => 'Day Surgery & Laparoscopy',
+                    'description' => 'Advanced minimally invasive laparoscopic procedures that allow patients to recover and safely return home on the same day.',
                 ],
             ],
+
             [
-                'icon' => 'fa-truck-medical',
-                'sort_order' => 6,
+                'price' => 2500.00,
                 'status' => true,
+
                 'ar' => [
-                    'title' => 'طوارئ وإسعاف القلب (24/7)',
+                    'name' => 'طوارئ وإسعاف القلب (24/7)',
                     'description' => 'استجابة فائقة السرعة للحوادث والأزمات القلبية مع قسطرة طارئة وأسطول سيارات إسعاف مجهزة بأحدث المعدات.',
                 ],
+
                 'en' => [
-                    'title' => 'Emergency & Trauma Care (24/7)',
-                    'description' => 'Instant trauma triage, rapid door-to-balloon cardiac resuscitation suites, and fully equipped mobile ICU units.',
+                    'name' => 'Emergency & Trauma Care (24/7)',
+                    'description' => 'Rapid emergency response for accidents and cardiac emergencies, with emergency catheterization facilities and fully equipped ambulance units.',
                 ],
             ],
         ];
 
         foreach ($services as $serviceData) {
-            $existing = Service::where('sort_order', $serviceData['sort_order'])->first();
-            if ($existing) {
-                $existing->update($serviceData);
-            } else {
-                Service::create($serviceData);
-            }
+            $service = Service::create([
+                'price' => $serviceData['price'],
+                'status' => $serviceData['status'],
+            ]);
+
+            $service->translateOrNew('ar')->fill($serviceData['ar']);
+            $service->translateOrNew('en')->fill($serviceData['en']);
+
+            $service->save();
         }
     }
 }

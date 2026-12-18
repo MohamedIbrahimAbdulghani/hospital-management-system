@@ -17,8 +17,8 @@ class Service extends Model implements TranslatableContract
      * @var array<int, string>
      */
     public array $translatedAttributes = [
-        'title',
-        'description',
+        'name',
+        'description'
     ];
 
     /**
@@ -26,11 +26,7 @@ class Service extends Model implements TranslatableContract
      *
      * @var array<int, string>
      */
-    protected $fillable = [
-        'icon',
-        'sort_order',
-        'status',
-    ];
+    protected $guarded = [];
 
     /**
      * Get the attributes that should be cast.

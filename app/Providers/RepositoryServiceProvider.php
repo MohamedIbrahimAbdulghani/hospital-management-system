@@ -7,6 +7,8 @@ use App\Repositories\Doctors\DoctorRepositoryInterface;
 use Illuminate\Support\ServiceProvider;
 use App\Repositories\Sections\SectionRepositoryInterface;
 use App\Repositories\Sections\SectionRepository;
+use App\Repositories\Services\ServicesRepository;
+use App\Repositories\Services\ServicesRepositoryInterface;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -25,6 +27,12 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(
             DoctorRepositoryInterface::class,
             DoctorRepository::class
+        );
+
+        // Services
+        $this->app->bind(
+            ServicesRepositoryInterface::class,
+            ServicesRepository::class
         );
     }
 
