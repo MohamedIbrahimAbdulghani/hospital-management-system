@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreSingleServiceRequest;
+use App\Http\Requests\UpdateSingleServiceRequest;
 use App\Repositories\Services\ServicesRepositoryInterface;
 use Illuminate\Http\Request;
 
-class ServiceController extends Controller
+class SingleServiceController extends Controller
 {
     private $serviceRepository;
 
@@ -33,9 +35,9 @@ class ServiceController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreSingleServiceRequest $request)
     {
-        //
+        return $this->serviceRepository->store($request);
     }
 
     /**
@@ -57,16 +59,16 @@ class ServiceController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(UpdateSingleServiceRequest $request, string $id)
     {
-        //
+        return $this->serviceRepository->update($request, $id);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Request $request)
     {
-        //
+        return $this->serviceRepository->destroy($request);
     }
 }

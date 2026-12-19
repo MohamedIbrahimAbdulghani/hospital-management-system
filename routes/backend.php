@@ -6,7 +6,7 @@ use App\Http\Controllers\Dashboard\DoctorController;
 use App\Http\Controllers\Dashboard\HrDashboardController;
 use App\Http\Controllers\Dashboard\PatientDashboardController;
 use App\Http\Controllers\Dashboard\SectionController;
-use App\Http\Controllers\Dashboard\ServiceController;
+use App\Http\Controllers\Dashboard\SingleServiceController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -40,7 +40,7 @@ Route::group([
             Route::post('doctors/{doctor}/update_password', [DoctorController::class, 'update_password'])->name('doctors.update_password');
 
 
-            Route::resource('services', ServiceController::class);
+            Route::resource('services', SingleServiceController::class);
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

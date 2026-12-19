@@ -9,20 +9,9 @@ class ServiceTranslation extends Model
 {
     use HasFactory;
 
-    /**
-     * Disable model timestamps for translation records.
-     *
-     * @var bool
-     */
+
     public $timestamps = false;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
-    protected $fillable = [
-        'title',
-        'description',
-    ];
+
+    protected $guarded = [];
 }

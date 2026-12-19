@@ -1,6 +1,6 @@
 @extends('Dashboard.layouts.master')
 @section('title')
-    {{ trans('doctors.view_all_doctors') }}
+    {{ trans('services.service') }}
 @stop
 @section('css')
 <!-- Internal Data table css -->
@@ -21,7 +21,7 @@
     </div>
     <div class="d-flex my-xl-auto right-content">
         <div class="pr-1 mb-3 mb-xl-0">
-            <a href="{{ route('admin.services.create') }}" class="ml-2 btn btn-primary"><i class="ml-1 mdi mdi-plus"></i>{{ trans('services.add_service') }}</a>
+            <a data-effect="effect-scale" data-toggle="modal" href="#add" class="ml-2 btn btn-primary modal-effect"><i class="ml-1 mdi mdi-plus"></i>{{ trans('services.add_service') }}</a>
             <button type="button" class="btn btn-danger d-none" id="btn_delete_all">
                 <i class="mdi mdi-delete"></i> {{ trans('doctors.delete_all_selected') }}
             </button>
@@ -70,10 +70,14 @@
                                             <td>{{$service->description}}</td>
                                             <td>{{$service->created_at->diffForHumans()}}</td>
                                             <td>
-                                                <a class="modal-effect btn btn-sm btn-info" data-effect="effect-scale" data-toggle="modal" href="#editSection{{ $service->id }}"><i class="fa fa-edit"></i></a>
-                                                <a class="modal-effect btn btn-sm btn-danger" data-effect="effect-scale" data-toggle="modal" href="#deleteSection{{ $service->id }}"><i class="fa fa-trash"></i></a>
+                                                <a class="modal-effect btn btn-sm btn-info" data-effect="effect-scale" data-toggle="modal" href="#edit{{ $service->id }}"><i class="fa fa-edit"></i></a>
+                                                <a class="modal-effect btn btn-sm btn-danger" data-effect="effect-scale" data-toggle="modal" href="#delete{{ $service->id }}"><i class="fa fa-trash"></i></a>
                                             </td>
                                         </tr>
+
+                                        @include('Dashboard.Services.Single_Service.edit')
+                                        @include('Dashboard.Services.Single_Service.delete')
+
                                         @endforeach
 										</tbody>
 									</table>
@@ -82,6 +86,7 @@
 						</div>
 					</div>
 					<!--/div-->
+                    @include('Dashboard.Services.Single_Service.add')
 				</div>
 				<!-- /row -->
 			</div>
