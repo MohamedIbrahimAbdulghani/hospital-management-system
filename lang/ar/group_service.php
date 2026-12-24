@@ -4,10 +4,11 @@ return [
     'group_name' => 'اسم المجموعة',
     'notes' => 'ملاحظات',
     'add_service' => 'اضافة خدمة فرعية',
+    'add_group_services' => 'إضافة مجموعة خدمات',
     'service_name' => 'اسم الخدمة',
     'choose_service' => '-- اختر الخدمة --',
     'quantity' => 'العدد',
-    'actions' => 'العمليات',
+    'Processes' => 'العمليات',
     'edit' => 'تعديل',
     'confirm' => 'تاكيد',
     'delete' => 'حذف',
@@ -17,6 +18,7 @@ return [
     'total_with_tax' => 'الاجمالي مع الضريبة',
     'submit' => 'تاكيد البيانات',
     'saved_successfully' => 'تم حفظ البيانات بنجاح.',
+    'updated_successfully' => 'تم تعديل البيانات بنجاح.',
     'save_before_add' => 'يجب حفظ هذه الخدمة قبل إضافة خدمة جديدة.',
     'save_before_edit' => 'يجب حفظ هذا السطر قبل تعديل سطر آخر.',
     'name_required' => 'اسم المجموعة مطلوب.',
@@ -28,4 +30,11 @@ return [
     'quantity_invalid' => 'العدد يجب أن يكون رقم صحيح أكبر من صفر.',
     'discount_invalid' => 'قيمة الخصم غير صحيحة.',
     'tax_invalid' => 'نسبة الضريبة يجب أن تكون من 0 إلى 100.',
-];
+
+
+    'deleted_successfully' => 'تم حذف المجموعة بنجاح.',
+    'error_occurred'       => 'حصلت مشكلة، حاول تاني.',
+    'delete_title'   => 'تأكيد الحذف',
+    'delete_confirm' => 'هل تريد عملية الحذف؟',
+    'cancel'         => 'إلغاء',
+    ];
