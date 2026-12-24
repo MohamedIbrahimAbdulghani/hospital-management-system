@@ -41,6 +41,8 @@ Route::group([
 
 
             Route::resource('services', SingleServiceController::class);
+
+            Route::view('/group-services/create', 'Dashboard.Services.Group_Services.create')->name('group-services.create');
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

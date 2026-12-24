@@ -25,7 +25,6 @@
             <button type="button" class="btn btn-danger d-none" id="btn_delete_all">
                 <i class="mdi mdi-delete"></i> {{ trans('doctors.delete_all_selected') }}
             </button>
-
         </div>
     </div>
 </div>

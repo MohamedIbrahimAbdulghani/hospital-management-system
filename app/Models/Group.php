@@ -13,4 +13,11 @@ class Group extends Model
     protected $guarded = [];
 
     public array $translatedAttributes = ['name', 'notes'];
+
+    public function services()
+    {
+        return $this->belongsToMany(Service::class, 'pivot_service_group')
+            ->withPivot('quantity')
+            ->withTimestamps();
+    }
 }

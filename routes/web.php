@@ -11,6 +11,7 @@ use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 use Laravel\Fortify\Http\Controllers\RegisteredUserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\TwoFactorChallengeController;
+use Livewire\Livewire;
 
 
 // راوت تبديل اللغة الموحد لجميع صفحات الموقع
@@ -34,6 +35,13 @@ Route::group([
         'localeViewPath',
     ],
 ], function () {
+
+    // Make Livewire requests keep the language prefix
+    Livewire::setUpdateRoute(function ($handle, $path) {
+        return Route::post($path, $handle);
+    });
+
+
     // صفحة تسجيل الدخول الموحدة ببادئة اللغة (/ar/login أو /en/login)
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])
         ->middleware(['guest:'.config('fortify.guard')])
