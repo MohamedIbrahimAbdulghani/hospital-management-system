@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Repositories\Ambulances\AmbulanceRepository;
+use App\Repositories\Ambulances\AmbulanceRepositoryInterface;
 use App\Repositories\Doctors\DoctorRepository;
 use App\Repositories\Doctors\DoctorRepositoryInterface;
 use App\Repositories\Insurances\InsuranceRepository;
@@ -41,6 +43,12 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(
             InsuranceRepositoryInterface::class,
             InsuranceRepository::class
+        );
+
+        // Ambulances
+        $this->app->bind(
+            AmbulanceRepositoryInterface::class,
+            AmbulanceRepository::class
         );
     }
 

@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'ambulance' => 'الإسعاف',
+    'ambulances' => 'سيارات الإسعاف',
+    'add_ambulance' => 'إضافة سيارة جديدة',
+    'edit_ambulance' => 'تعديل سيارة الإسعاف',
+    'delete_ambulance' => 'حذف سيارة الإسعاف',
+    'delete_confirm' => 'هل أنت متأكد من حذف بيانات السيارة؟',
+    'car_number' => 'رقم السيارة',
+    'car_model' => 'موديل السيارة',
+    'car_year_model' => 'سنة الصنع',
+    'car_type' => 'نوع السيارة',
+    'owned' => 'مملوكة',
+    'rented' => 'إيجار',
+    'status' => 'حالة السيارة',
+    'available' => 'متاحة',
+    'unavailable' => 'غير متاحة',
+    'notes' => 'ملاحظات',
+    'processes' => 'العمليات',
+    'save' => 'حفظ',
+    'save_changes' => 'حفظ التعديلات',
+    'delete' => 'حذف',
+    'close' => 'إغلاق',
+    'add_success' => 'تمت الإضافة بنجاح',
+    'edit_success' => 'تم التعديل بنجاح',
+    'delete_success' => 'تم الحذف بنجاح',
+
+    // Validation messages
+    'car_number_required' => 'رقم السيارة مطلوب',
+    'car_number_unique' => 'رقم السيارة مسجل من قبل',
+    'car_model_required' => 'موديل السيارة مطلوب',
+    'year_required' => 'سنة الصنع مطلوبة',
+    'year_invalid' => 'سنة الصنع غير صحيحة',
+    'type_required' => 'نوع السيارة مطلوب',
+    'type_invalid' => 'نوع السيارة غير صحيح',
+    'text_max' => 'النص أطول من المسموح',
+];

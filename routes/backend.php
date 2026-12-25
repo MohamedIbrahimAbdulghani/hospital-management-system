@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Dashboard\AdminDashboardController;
 use App\Http\Controllers\Dashboard\AdminSettingsController;
+use App\Http\Controllers\Dashboard\AmbulanceController;
 use App\Http\Controllers\Dashboard\DoctorController;
 use App\Http\Controllers\Dashboard\HrDashboardController;
 use App\Http\Controllers\Dashboard\InsuranceController;
@@ -46,6 +47,8 @@ Route::group([
             Route::view('/group-services/create', 'Dashboard.Services.Group_Services.create')->name('group-services.create');
 
             Route::resource('insurances', InsuranceController::class);
+
+            Route::resource('ambulances', AmbulanceController::class);
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

@@ -1,0 +1,38 @@
+<?php
+
+return [
+    'ambulance' => 'Ambulance',
+    'ambulances' => 'Ambulances',
+    'add_ambulance' => 'Add New Ambulance',
+    'edit_ambulance' => 'Edit Ambulance',
+    'delete_ambulance' => 'Delete Ambulance',
+    'delete_confirm' => 'Are you sure you want to delete this car?',
+    'car_number' => 'Car Number',
+    'car_model' => 'Car Model',
+    'car_year_model' => 'Manufacture Year',
+    'car_type' => 'Car Type',
+    'owned' => 'Owned',
+    'rented' => 'Rented',
+    'status' => 'Car Status',
+    'available' => 'Available',
+    'unavailable' => 'Unavailable',
+    'notes' => 'Notes',
+    'processes' => 'Actions',
+    'save' => 'Save',
+    'save_changes' => 'Save Changes',
+    'delete' => 'Delete',
+    'close' => 'Close',
+    'add_success' => 'Added successfully',
+    'edit_success' => 'Updated successfully',
+    'delete_success' => 'Deleted successfully',
+
+    // Validation messages
+    'car_number_required' => 'The car number is required',
+    'car_number_unique' => 'This car number is already registered',
+    'car_model_required' => 'The car model is required',
+    'year_required' => 'The manufacture year is required',
+    'year_invalid' => 'The manufacture year is invalid',
+    'type_required' => 'The car type is required',
+    'type_invalid' => 'The car type is invalid',
+    'text_max' => 'The text is too long',
+];
