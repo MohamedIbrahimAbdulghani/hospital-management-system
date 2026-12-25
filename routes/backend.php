@@ -4,6 +4,7 @@ use App\Http\Controllers\Dashboard\AdminDashboardController;
 use App\Http\Controllers\Dashboard\AdminSettingsController;
 use App\Http\Controllers\Dashboard\DoctorController;
 use App\Http\Controllers\Dashboard\HrDashboardController;
+use App\Http\Controllers\Dashboard\InsuranceController;
 use App\Http\Controllers\Dashboard\PatientDashboardController;
 use App\Http\Controllers\Dashboard\SectionController;
 use App\Http\Controllers\Dashboard\SingleServiceController;
@@ -43,6 +44,8 @@ Route::group([
             Route::resource('services', SingleServiceController::class);
 
             Route::view('/group-services/create', 'Dashboard.Services.Group_Services.create')->name('group-services.create');
+
+            Route::resource('insurances', InsuranceController::class);
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

@@ -3,9 +3,7 @@
     {{ trans('doctors.edit_data') }}
 @stop
 @section('css')
-<link href="{{URL::asset('Dashboard/plugins/select2/css/select2.min.css')}}" rel="stylesheet">
 {{-- Internal Notify Flash Js Messages --}}
-<link href="{{URL::asset('Dashboard/plugins/notify/css/notifIt.css')}}" rel="stylesheet"/>
 <link href="{{URL::asset('Dashboard/css/doctor-form.css')}}" rel="stylesheet">
 @endsection
 @section('page-header')
@@ -21,11 +19,8 @@
 @section('content')
     {{-- Notify Messages --}}
     @include('Dashboard.messages_alert')
-
     @php
-
         $selectedDays = $doctor->appointments->pluck('id')->toArray();
-
         $currentImage = $doctor->image
             ? URL::asset('Dashboard/image/doctors/' . $doctor->image->file_name)
             : URL::asset('Dashboard/img/doctor_default.png');
@@ -131,9 +126,6 @@
 @endsection
 @section('js')
 <script src="{{URL::asset('Dashboard/plugins/select2/js/select2.min.js')}}"></script>
-{{-- Internal Notify Flash Js Messages --}}
-<script src="{{URL::asset('Dashboard/plugins/notify/js/notifIt.js')}}"></script>
-<script src="{{URL::asset('Dashboard/plugins/notify/js/notifit-custom.js')}}"></script>
 <script>
     $(function () {
         $('.select2-single').select2({ width: '100%', minimumResultsForSearch: Infinity });

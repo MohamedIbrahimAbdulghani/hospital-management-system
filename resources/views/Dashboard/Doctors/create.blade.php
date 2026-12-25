@@ -3,9 +3,7 @@
     {{ trans('doctors.add_doctor') }}
 @stop
 @section('css')
-<link href="{{URL::asset('Dashboard/plugins/select2/css/select2.min.css')}}" rel="stylesheet">
 {{-- Internal Notify Flash Js Messages --}}
-<link href="{{URL::asset('Dashboard/plugins/notify/css/notifIt.css')}}" rel="stylesheet"/>
 <link href="{{URL::asset('Dashboard/css/doctor-form.css')}}" rel="stylesheet">
 @endsection
 @section('page-header')
@@ -126,9 +124,6 @@
 @endsection
 @section('js')
 <script src="{{URL::asset('Dashboard/plugins/select2/js/select2.min.js')}}"></script>
-{{-- Internal Notify Flash Js Messages --}}
-<script src="{{URL::asset('Dashboard/plugins/notify/js/notifIt.js')}}"></script>
-<script src="{{URL::asset('Dashboard/plugins/notify/js/notifit-custom.js')}}"></script>
 <script>
     $(function () {
         $('.select2-single').select2({ width: '100%', minimumResultsForSearch: Infinity });

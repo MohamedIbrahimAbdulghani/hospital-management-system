@@ -60,7 +60,7 @@
                 <ul class="slide-menu">
                     <li><a class="slide-item" href="{{ route('admin.services.index') }}">{{ __('main-sidebar.service') }}</a></li>
                     <li><a class="slide-item" href="{{ route('admin.group-services.create') }}">{{ __('main-sidebar.group_services') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='calendar') }}">{{ __('main-sidebar.insurance_company') }}</a></li>
+                    <li><a class="slide-item" href="{{ route('admin.insurances.index') }}">{{ __('main-sidebar.insurance_company') }}</a></li>
                     <li><a class="slide-item" href="{{ url('/' . $page='contacts') }}">{{ __('main-sidebar.ambulance') }}</a></li>
                     <li><a class="slide-item" href="{{ url('/' . $page='image-compare') }}">{{ __('main-sidebar.ambulance_calls') }}</a></li>
                 </ul>

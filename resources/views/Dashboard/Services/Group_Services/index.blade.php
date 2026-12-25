@@ -13,11 +13,11 @@
     .gs-down { transform: translateY(0); opacity: 1; }
 </style>
 
-<button class="btn btn-primary pull-right" wire:click="show_form_add" type="button">
-    {{ trans('group_service.add_group_services') }}
-</button>
-<br><br>
 
+
+    <div class="pr-1 mb-3 mb-xl-0">
+        <button class="btn btn-primary pull-right" wire:click="show_form_add" type="button"> {{ trans('group_service.add_group_services') }}</button>
+    </div> <br>
 {{-- Groups table --}}
 <div wire:ignore wire:key="groups-table-{{ $groups->count() }}" x-data x-init="setTimeout(() => $($refs.table).DataTable({ language: { searchPlaceholder: 'Search...', sSearch: '', lengthMenu: '_MENU_' } }))">
 
