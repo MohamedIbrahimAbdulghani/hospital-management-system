@@ -52,6 +52,8 @@ Route::group([
             Route::resource('ambulances', AmbulanceController::class);
 
             Route::resource('patients', PatientController::class);
+
+            Route::view('single-invoices', 'livewire.single_invoices.index')->name('single-invoices');
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

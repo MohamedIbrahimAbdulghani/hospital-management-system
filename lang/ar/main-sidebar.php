@@ -158,6 +158,7 @@ return [
     'ambulance' => 'الاسعاف',
     'ambulance_calls' => 'مكالمات الاسعاف',
     'patients' => 'المرضي',
+    'invoices' => 'الفواتير',
 
 
 ];

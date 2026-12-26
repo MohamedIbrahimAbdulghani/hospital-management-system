@@ -159,5 +159,6 @@ return [
     'ambulance' => 'Ambulance',
     'ambulance_calls' => 'Ambulance Calls',
     'patients' => 'Patients',
+    'invoices' => 'Invoices',
 
 ];
