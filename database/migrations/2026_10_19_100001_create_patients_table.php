@@ -16,17 +16,13 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->unique()->constrained()->cascadeOnDelete();
 
-            // Personal information
+            // Personal information (login data is in users)
             $table->string('national_id', 20)->unique()->nullable();
             $table->enum('gender', ['male', 'female'])->nullable();
             $table->date('date_of_birth')->nullable();
             $table->string('blood_type', 5)->nullable(); // A+, B-, etc.
             $table->string('marital_status')->nullable();
             $table->string('nationality')->nullable()->default('Egyptian');
-
-            // Address
-            $table->string('city')->nullable();
-            $table->string('address')->nullable();
 
             // Emergency contact
             $table->string('emergency_contact_name')->nullable();
@@ -36,10 +32,20 @@ return new class extends Migration
             // Medical
             $table->text('allergies')->nullable();
             $table->text('chronic_diseases')->nullable();
-            $table->string('insurance_provider')->nullable();
-            $table->string('insurance_number')->nullable();
 
             $table->timestamps();
+        });
+
+        // Translated fields: name and address
+        Schema::create('patient_translations', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('patient_id')->constrained()->cascadeOnDelete();
+            $table->string('locale')->index();
+            $table->string('name');
+            $table->string('city')->nullable();
+            $table->string('address')->nullable();
+
+            $table->unique(['patient_id', 'locale']);
         });
     }
 
@@ -48,6 +54,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        // Drop the child table first
+        Schema::dropIfExists('patient_translations');
         Schema::dropIfExists('patients');
     }
 };

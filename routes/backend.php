@@ -6,6 +6,7 @@ use App\Http\Controllers\Dashboard\AmbulanceController;
 use App\Http\Controllers\Dashboard\DoctorController;
 use App\Http\Controllers\Dashboard\HrDashboardController;
 use App\Http\Controllers\Dashboard\InsuranceController;
+use App\Http\Controllers\Dashboard\PatientController;
 use App\Http\Controllers\Dashboard\PatientDashboardController;
 use App\Http\Controllers\Dashboard\SectionController;
 use App\Http\Controllers\Dashboard\SingleServiceController;
@@ -49,6 +50,8 @@ Route::group([
             Route::resource('insurances', InsuranceController::class);
 
             Route::resource('ambulances', AmbulanceController::class);
+
+            Route::resource('patients', PatientController::class);
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

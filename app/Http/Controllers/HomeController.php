@@ -38,7 +38,6 @@ class HomeController extends Controller
         // 3. Services - Active, ordered with translations
         $services = Service::query()
             ->where('status', true)
-            ->orderBy('sort_order', 'asc')
             ->with('translations')
             ->get();
 

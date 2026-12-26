@@ -62,14 +62,13 @@
                     <li><a class="slide-item" href="{{ route('admin.group-services.create') }}">{{ __('main-sidebar.group_services') }}</a></li>
                     <li><a class="slide-item" href="{{ route('admin.insurances.index') }}">{{ __('main-sidebar.insurance_company') }}</a></li>
                     <li><a class="slide-item" href="{{ route('admin.ambulances.index') }}">{{ __('main-sidebar.ambulance') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='image-compare') }}">{{ __('main-sidebar.ambulance_calls') }}</a></li>
                 </ul>
             </li>
             <li class="slide">
-                <a class="side-menu__item" data-toggle="slide" href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6.26 9L12 13.47 17.74 9 12 4.53z" opacity=".3"/><path d="M19.37 12.8l-7.38 5.74-7.37-5.73L3 14.07l9 7 9-7zM12 2L3 9l1.63 1.27L12 16l7.36-5.73L21 9l-9-7zm0 11.47L6.26 9 12 4.53 17.74 9 12 13.47z"/></svg><span class="side-menu__label">{{ __('main-sidebar.elements') }}</span><i class="angle fe fe-chevron-down"></i></a>
+                <a class="side-menu__item" data-toggle="slide" href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M6.26 9L12 13.47 17.74 9 12 4.53z" opacity=".3"/><path d="M19.37 12.8l-7.38 5.74-7.37-5.73L3 14.07l9 7 9-7zM12 2L3 9l1.63 1.27L12 16l7.36-5.73L21 9l-9-7zm0 11.47L6.26 9 12 4.53 17.74 9 12 13.47z"/></svg><span class="side-menu__label">{{ __('main-sidebar.patients') }}</span><i class="angle fe fe-chevron-down"></i></a>
                 <ul class="slide-menu">
-                    <li><a class="slide-item" href="{{ url('/' . $page='alerts') }}">{{ __('main-sidebar.alerts') }}</a></li>
-                    <li><a class="slide-item" href="{{ url('/' . $page='avatar') }}">{{ __('main-sidebar.avatar') }}</a></li>
+                    <li><a class="slide-item" href="{{ route('admin.patients.create') }}">{{ __('patients.add_patient') }}</a></li>
+                    <li><a class="slide-item" href="{{ route('admin.patients.index') }}">{{ __('patients.patients_list') }}</a></li>
                     <li><a class="slide-item" href="{{ url('/' . $page='breadcrumbs') }}">{{ __('main-sidebar.breadcrumbs') }}</a></li>
                     <li><a class="slide-item" href="{{ url('/' . $page='buttons') }}">{{ __('main-sidebar.buttons') }}</a></li>
                     <li><a class="slide-item" href="{{ url('/' . $page='badge') }}">{{ __('main-sidebar.badge') }}</a></li>

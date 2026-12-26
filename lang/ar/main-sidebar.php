@@ -157,6 +157,7 @@ return [
     'insurance_company' => 'شركة التأمين',
     'ambulance' => 'الاسعاف',
     'ambulance_calls' => 'مكالمات الاسعاف',
+    'patients' => 'المرضي',
 
 
 ];

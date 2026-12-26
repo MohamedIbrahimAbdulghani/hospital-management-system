@@ -5,29 +5,14 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Astrotomic\Translatable\Translatable;
 
 class Patient extends Model
 {
-    use HasFactory;
+    use HasFactory, Translatable;
 
-    protected $fillable = [
-        'user_id',
-        'national_id',
-        'gender',
-        'date_of_birth',
-        'blood_type',
-        'marital_status',
-        'nationality',
-        'city',
-        'address',
-        'emergency_contact_name',
-        'emergency_contact_phone',
-        'emergency_contact_relation',
-        'allergies',
-        'chronic_diseases',
-        'insurance_provider',
-        'insurance_number',
-    ];
+    public $translatedAttributes = ['name', 'city', 'address'];
+    protected $guarded = [];
 
     protected function casts(): array
     {

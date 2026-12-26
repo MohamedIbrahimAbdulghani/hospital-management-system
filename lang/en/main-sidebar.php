@@ -158,5 +158,6 @@ return [
     'insurance_company' => 'Insurance Company',
     'ambulance' => 'Ambulance',
     'ambulance_calls' => 'Ambulance Calls',
+    'patients' => 'Patients',
 
 ];
