@@ -52,7 +52,7 @@
 
                 <div class="col">
                     <label>{{ __('invoices.invoice_type') }}</label>
-                    <select wire:model="type" class="form-control">
+                    <select wire:model="type" class="form-control" {{ $updateMode == true ? 'disabled':'' }} >
                         <option value="">{{ __('invoices.choose') }}</option>
                         <option value="1">{{ __('invoices.cash') }}</option>
                         <option value="2">{{ __('invoices.credit') }}</option>

@@ -18,6 +18,7 @@ class SingleInvoices extends Component
     public $price = 0, $discount_value = 0, $tax_rate = 17;
     public $invoice_id, $delete_id, $locale;
     public $showTable = true;
+    public $updateMode = false;
 
     // عشان اللغة ماتتغيرش
     public function mount()
@@ -105,6 +106,7 @@ class SingleInvoices extends Component
         $this->get_section();
         $this->invoice_id = $id;
         $this->showTable = false;
+        $this->updateMode = true; // lock invoice type
     }
 
     // تعديل

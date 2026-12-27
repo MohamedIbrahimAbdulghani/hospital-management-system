@@ -11,14 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('patient_accounts', function (Blueprint $table) {
+        Schema::create('receipt_accounts', function (Blueprint $table) {
             $table->id();
             $table->date('date');
-            // لما الفاتورة تتحذف، سطر حساب المريض يتحذف معاها
-            $table->foreignId('single_invoice_id')->constrained('single_invoices')->cascadeOnDelete();
             $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();
-            $table->decimal('debit', 10, 2)->default(0);
-            $table->decimal('credit', 10, 2)->default(0);
+            $table->decimal('debit', 8, 2)->nullable();
+            $table->string('description');
             $table->timestamps();
         });
     }
@@ -28,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('patient_accounts');
+        Schema::dropIfExists('receipt_accounts');
     }
 };

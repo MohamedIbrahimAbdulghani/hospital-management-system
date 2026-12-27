@@ -36,12 +36,17 @@
                     <td>{{ number_format($single_invoice->total_with_tax, 2) }}</td>
                     <td>{{ $single_invoice->type == 1 ? __('invoices.cash') : __('invoices.credit') }}</td>
                     <td>
-                        <button type="button" class="mt-1 btn btn-primary btn-sm"
+                        <a href="{{ route('admin.receipts.create', ['patient_id' => $single_invoice->patient_id]) }}"
+                           class="btn btn-success btn-sm"
+                           title="{{ __('invoices.add_receipt') }}">
+                            <i class="fa fa-money-bill-alt"></i>
+                        </a>
+                        <button type="button" class="btn btn-primary btn-sm"
                                 wire:click="edit({{ $single_invoice->id }})"
                                 title="{{ __('invoices.edit') }}">
                             <i class="fa fa-edit"></i>
                         </button>
-                        <button type="button" class="mt-1 btn btn-danger btn-sm"
+                        <button type="button" class="btn btn-danger btn-sm"
                                 wire:click="$set('delete_id', {{ $single_invoice->id }})"
                                 title="{{ __('invoices.delete') }}">
                             <i class="fa fa-trash"></i>

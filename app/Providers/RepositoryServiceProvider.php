@@ -6,6 +6,8 @@ use App\Repositories\Ambulances\AmbulanceRepository;
 use App\Repositories\Ambulances\AmbulanceRepositoryInterface;
 use App\Repositories\Doctors\DoctorRepository;
 use App\Repositories\Doctors\DoctorRepositoryInterface;
+use App\Repositories\Finance\ReceiptRepository;
+use App\Repositories\Finance\ReceiptRepositoryInterface;
 use App\Repositories\Insurances\InsuranceRepository;
 use App\Repositories\Insurances\InsuranceRepositoryInterface;
 use App\Repositories\Patients\PatientRepository;
@@ -57,6 +59,12 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(
             PatientRepositoryInterface::class,
             PatientRepository::class
+        );
+
+        // Receipt
+        $this->app->bind(
+            ReceiptRepositoryInterface::class,
+            ReceiptRepository::class
         );
     }
 

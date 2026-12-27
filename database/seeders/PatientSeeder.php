@@ -42,7 +42,14 @@ class PatientSeeder extends Seeder
                 'gender' => 'male',
                 'date_of_birth' => '1995-01-01',
                 'blood_type' => 'O+',
-                'city' => 'القاهرة',
+                'ar' => [
+                    'name' => 'محمود حسن',
+                    'city' => 'القاهرة',
+                ],
+                'en' => [
+                    'name' => 'Mahmoud Hassan',
+                    'city' => 'Cairo',
+                ],
             ]
         );
     }

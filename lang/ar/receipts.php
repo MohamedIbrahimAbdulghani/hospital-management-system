@@ -1,0 +1,42 @@
+<?php
+
+// Receipts translations (Arabic)
+return [
+    'page_title'      => 'سندات القبض',
+    'accounts'        => 'الحسابات',
+    'add_new'         => 'اضافة سند جديد',
+    'create_title'    => 'اضافة سند قبض جديد',
+    'create_heading'  => 'اضافة سند قبض',
+    'details'         => 'بيانات السند',
+    'patient_name'    => 'اسم المريض',
+    'amount'          => 'المبلغ',
+    'remaining_balance' => 'المبلغ المتبقي',
+    'description'     => 'البيان',
+    'created_at'      => 'تاريخ الاضافة',
+    'actions'         => 'العمليات',
+    'unknown_patient' => 'مريض غير موجود',
+    'close'           => 'اغلاق',
+    'submit'          => 'حفظ البيانات',
+    'add_success'     => 'تم اضافة سند القبض بنجاح',
+    'edit_title' => 'تعديل سند قبض',
+    'edit_heading' => 'تعديل سند القبض',
+    'update_success' => 'تم تعديل سند القبض بنجاح',
+    'delete_title' => 'تأكيد الحذف',
+    'delete_question' => 'هل تريد عملية الحذف؟',
+    'delete' => 'حذف',
+    'cancel' => 'إلغاء',
+    'delete_success' => 'تم حذف سند القبض بنجاح',
+    // Validation messages
+    'validation' => [
+        'patient_required' => 'اختار اسم المريض',
+        'patient_exists' => 'المريض المختار غير موجود',
+        'debit_required' => 'اكتب المبلغ',
+        'debit_numeric' => 'المبلغ لازم يكون رقم',
+        'debit_min' => 'المبلغ لازم يكون أكبر من صفر',
+        'debit_max' => 'المبلغ أكبر من الحد المسموح',
+        'description_required' => 'لازم تكتب البيان',
+        'description_string' => 'البيان لازم يكون نص',
+        'description_max' => 'البيان لا يزيد عن 500 حرف',
+        'receipt_exists' => 'سند القبض غير موجود',
+    ],
+];

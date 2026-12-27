@@ -1,0 +1,42 @@
+<?php
+
+// Receipts translations (English)
+return [
+    'page_title'      => 'Receipts',
+    'accounts'        => 'Accounts',
+    'add_new'         => 'Add New Receipt',
+    'create_title'    => 'Add New Receipt Voucher',
+    'create_heading'  => 'Add Receipt Voucher',
+    'details'         => 'Receipt Details',
+    'patient_name'    => 'Patient Name',
+    'amount'          => 'Amount',
+    'remaining_balance' => 'Remaining Balance',
+    'description'     => 'Description',
+    'created_at'      => 'Created At',
+    'actions'         => 'Actions',
+    'unknown_patient' => 'Patient not found',
+    'close'           => 'Close',
+    'submit'          => 'Save',
+    'add_success'     => 'Receipt added successfully',
+    'edit_title' => 'Edit Receipt Voucher',
+    'edit_heading' => 'Edit Receipt',
+    'update_success' => 'Receipt updated successfully',
+    'delete_title' => 'Confirm Delete',
+    'delete_question' => 'Are you sure you want to delete this?',
+    'delete' => 'Delete',
+    'cancel' => 'Cancel',
+    'delete_success' => 'Receipt deleted successfully',
+    // Validation messages
+    'validation' => [
+        'patient_required' => 'Please select a patient',
+        'patient_exists' => 'The selected patient does not exist',
+        'debit_required' => 'Please enter the amount',
+        'debit_numeric' => 'The amount must be a number',
+        'debit_min' => 'The amount must be greater than zero',
+        'debit_max' => 'The amount is above the allowed limit',
+        'description_required' => 'Please enter the description',
+        'description_string' => 'The description must be text',
+        'description_max' => 'The description may not exceed 500 characters',
+        'receipt_exists' => 'Receipt not found',
+    ],
+];

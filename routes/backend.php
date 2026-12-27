@@ -8,6 +8,7 @@ use App\Http\Controllers\Dashboard\HrDashboardController;
 use App\Http\Controllers\Dashboard\InsuranceController;
 use App\Http\Controllers\Dashboard\PatientController;
 use App\Http\Controllers\Dashboard\PatientDashboardController;
+use App\Http\Controllers\Dashboard\ReceiptController;
 use App\Http\Controllers\Dashboard\SectionController;
 use App\Http\Controllers\Dashboard\SingleServiceController;
 use Illuminate\Support\Facades\Route;
@@ -54,6 +55,8 @@ Route::group([
             Route::resource('patients', PatientController::class);
 
             Route::view('single-invoices', 'livewire.single_invoices.index')->name('single-invoices');
+
+            Route::resource('receipts', ReceiptController::class);
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن

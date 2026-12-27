@@ -16,6 +16,7 @@ return [
     'tax_value' => 'Tax Amount',
     'total_with_tax' => 'Total with Tax',
     'actions' => 'Actions',
+    'add_receipt' => 'Add Receipt',
     'choose' => '-- Choose from the list --',
     'choose_service' => '-- Choose a service --',
     'cash' => 'Cash',
