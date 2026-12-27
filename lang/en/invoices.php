@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'invoices' => 'Invoices',
     'invoice_service' => 'Single Service Invoice',
     'add_invoice' => 'Add New Invoice',
     'patient_name' => 'Patient Name',

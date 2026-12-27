@@ -1,4 +1,4 @@
-<button class="btn btn-primary pull-right" wire:click="show_form_add" type="button">{{ __('invoices.add_invoice') }}</button>
+<button class="btn btn-primary pull-right" wire:click="$set('showTable', false)" type="button">{{ __('invoices.add_invoice') }}</button>
 <br><br>
 
 <div class="table-responsive" wire:ignore>
@@ -36,13 +36,13 @@
                     <td>{{ number_format($single_invoice->total_with_tax, 2) }}</td>
                     <td>{{ $single_invoice->type == 1 ? __('invoices.cash') : __('invoices.credit') }}</td>
                     <td>
-                        <button type="button" class="btn btn-primary btn-sm"
+                        <button type="button" class="mt-1 btn btn-primary btn-sm"
                                 wire:click="edit({{ $single_invoice->id }})"
                                 title="{{ __('invoices.edit') }}">
                             <i class="fa fa-edit"></i>
                         </button>
-                        <button type="button" class="btn btn-danger btn-sm"
-                                wire:click="confirmDelete({{ $single_invoice->id }})"
+                        <button type="button" class="mt-1 btn btn-danger btn-sm"
+                                wire:click="$set('delete_id', {{ $single_invoice->id }})"
                                 title="{{ __('invoices.delete') }}">
                             <i class="fa fa-trash"></i>
                         </button>

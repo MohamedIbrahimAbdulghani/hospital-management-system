@@ -1,26 +1,29 @@
 <div>
 
-    {{-- الرسالة ومعاها زرار X --}}
-    @if ($alertText)
-        <div class="alert alert-{{ $alertType }} d-flex justify-content-between align-items-center"
-            wire:key="invoice-alert">
-            @if ($errors->any())
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            @else
-                <span>{{ $alertText }}</span>
-            @endif
-            <button type="button" class="close" wire:click="closeAlert">&times;</button>
+    {{-- رسالة النجاح --}}
+    @if (session('alert'))
+        <div class="alert alert-{{ session('alert')['type'] }} d-flex justify-content-between align-items-center">
+            <span>{{ session('alert')['message'] }}</span>
+            <button type="button" class="close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+    @endif
+
+    {{-- أخطاء الفورم --}}
+    @if ($errors->any())
+        <div class="alert alert-danger d-flex justify-content-between align-items-center" wire:key="errors">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="close" onclick="this.parentElement.remove()">&times;</button>
         </div>
     @endif
 
     @if($showTable)
         @include('livewire.single_invoices.table')
     @else
-        <form wire:submit.prevent="store" autocomplete="off">
+        <form wire:submit.prevent="{{ $invoice_id ? 'update' : 'store' }}" autocomplete="off">
             <div class="row">
                 <div class="col">
                     <label>{{ __('invoices.patient_name') }}</label>
@@ -97,7 +100,7 @@
             </div>
 
             <button type="submit" class="btn btn-outline-success">{{ __('invoices.submit') }}</button>
-            <button type="button" class="btn btn-outline-secondary" wire:click="back">{{ __('invoices.back') }}</button>
+            <a href="{{ url($locale . '/admin/single-invoices') }}" class="btn btn-outline-secondary">{{ __('invoices.back') }}</a>
         </form>
     @endif
 
@@ -118,14 +121,15 @@
             .del-actions .btn { min-width: 110px; padding: 8px 16px; }
         </style>
 
-        <div class="del-overlay" wire:key="delete-popup" wire:click.self="cancelDelete">
+        <div class="del-overlay" wire:key="delete-popup" wire:click.self="$set('delete_id', null)">
             <div class="del-box" role="dialog" aria-modal="true">
                 <div class="del-icon"><i class="fa fa-trash"></i></div>
                 <div class="del-title">{{ __('invoices.confirm_title') }}</div>
                 <p class="del-text">{{ __('invoices.confirm_delete') }}</p>
-                <strong class="del-name">{{ $delete_name }}</strong>
+                @php($item = $single_invoices->firstWhere('id', $delete_id))
+                <strong class="del-name">{{ $item?->service?->name }} - {{ $item?->patient?->name }}</strong>
                 <div class="del-actions">
-                    <button type="button" class="btn btn-light" wire:click="cancelDelete">{{ __('invoices.cancel') }}</button>
+                    <button type="button" class="btn btn-light" wire:click="$set('delete_id', null)">{{ __('invoices.cancel') }}</button>
                     <button type="button" class="btn btn-danger" wire:click="delete" wire:loading.attr="disabled">{{ __('invoices.delete') }}</button>
                 </div>
             </div>

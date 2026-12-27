@@ -1,6 +1,6 @@
 @extends('Dashboard.layouts.master')
 @section('title')
-    {{ trans('services.group_services') }}
+    {{ trans('invoices.invoice_service') }}
 @stop
 @section('css')
 
@@ -9,8 +9,8 @@
 <div class="breadcrumb-header justify-content-between">
     <div class="my-auto">
         <div class="d-flex">
-            <h4 class="my-auto mb-0 content-title">{{ trans('services.services') }}</h4>
-            <a href="{{ route('admin.group-services.create') }}" class="mt-1 mb-0 mr-2 text-muted tx-13">/ {{trans('services.group_services')}}</a>
+            <h4 class="my-auto mb-0 content-title">{{ trans('invoices.invoices') }}</h4>
+            <a href="{{ route('admin.single-invoices') }}" class="mt-1 mb-0 mr-2 text-muted tx-13">/ {{trans('invoices.invoice_service')}}</a>
         </div>
     </div>
 </div>

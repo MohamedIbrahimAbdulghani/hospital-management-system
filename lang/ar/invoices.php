@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'invoices' => 'الفواتير',
     'invoice_service' => 'فاتورة خدمة مفردة',
     'add_invoice' => 'إضافة فاتورة جديدة',
     'patient_name' => 'اسم المريض',
