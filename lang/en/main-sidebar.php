@@ -161,5 +161,7 @@ return [
     'patients' => 'Patients',
     'invoices' => 'Invoices',
     'accounting' => 'Accounting',
+    'receipt' => 'Receipt',
+    'payment' => 'Payment',
 
 ];

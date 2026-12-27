@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Dashboard;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreReceiptRequest;
 use App\Http\Requests\UpdateReceiptRequest;
-use App\Repositories\Finance\ReceiptRepositoryInterface;
+use App\Repositories\Finances\ReceiptRepositoryInterface;
 use Illuminate\Http\Request;
 
 class ReceiptController extends Controller

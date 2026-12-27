@@ -89,7 +89,7 @@
                                 <label>{{ trans('receipts.amount') }}</label>
                                 <div class="rv-field">
                                     <i class="fa fa-money-bill-alt"></i>
-                                    <input class="form-control" name="debit" type="number" step="0.01" min="0" value="{{ old('debit', $receipt_accounts->debit) }}" required>
+                                    <input class="form-control" name="amount" type="number" step="0.01" min="0" value="{{ old('debit', $receipt_accounts->debit) }}" required>
                                 </div>
                             </div>
 

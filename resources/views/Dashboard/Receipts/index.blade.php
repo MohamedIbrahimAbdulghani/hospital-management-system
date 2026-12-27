@@ -46,7 +46,7 @@
                                     <td>{{ $loop->iteration }}</td>
                                     {{-- Fallback when the patient is missing --}}
                                     <td>{{ $receipt->patients?->name ?? trans('receipts.unknown_patient') }}</td>
-                                    <td>{{ number_format($receipt->debit, 2) }}</td>
+                                    <td>{{ number_format($receipt->amount, 2) }}</td>
                                     <td>{{ \Str::limit($receipt->description, 50) }}</td>
                                     <td>{{ $receipt->created_at->diffForHumans() }}</td>
                                     <td>

@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Repositories\Finance;
+namespace App\Repositories\Finances;
 
 interface ReceiptRepositoryInterface {
     public function index();

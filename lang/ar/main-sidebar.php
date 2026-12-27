@@ -160,6 +160,8 @@ return [
     'patients' => 'المرضي',
     'invoices' => 'الفواتير',
     'accounting' => 'الحسابات',
+    'receipt' => 'سند قبض',
+    'payment' => 'سند صرف',
 
 
 ];

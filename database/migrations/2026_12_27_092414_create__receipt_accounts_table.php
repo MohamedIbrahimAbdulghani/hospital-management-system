@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->date('date');
             $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();
-            $table->decimal('debit', 8, 2)->nullable();
+            $table->decimal('amount', 8, 2)->nullable();
             $table->string('description');
             $table->timestamps();
         });

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();
             $table->foreignId('single_invoice_id')->nullable()->constrained('single_invoices')->cascadeOnDelete();
             $table->foreignId('receipt_id')->nullable()->constrained('receipt_accounts')->cascadeOnDelete();
+            $table->foreignId('payment_id')->nullable()->constrained('payment_accounts')->cascadeOnDelete();
             $table->decimal('debit', 10, 2)->default(0);
             $table->decimal('credit', 10, 2)->default(0);
             $table->timestamps();
