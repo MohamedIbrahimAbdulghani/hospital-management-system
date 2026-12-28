@@ -46,7 +46,7 @@
                                 @foreach ($patients as $patient)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $patient->name ?? $patient->user->name }}</td>
+                                        <td><a href="{{ route('admin.patients.show', $patient->id) }}">{{ $patient->name ?? $patient->user->name }}</a></td>
                                         <td>{{ $patient->user->email }}</td>
                                         <td>{{ $patient->date_of_birth?->format('Y-m-d') }}</td>
                                         <td>{{ $patient->user->phone }}</td>
@@ -56,9 +56,10 @@
                                         <td>
                                             <a href="{{ route('admin.patients.edit', $patient->id) }}" class="btn btn-sm btn-info"><i class="fa fa-edit"></i></a>
                                             <button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#delete{{ $patient->id }}"><i class="fa fa-trash"></i></button>
-                                            @include('Dashboard.Patients.delete')
+                                            <a href="{{ route('admin.patients.show', $patient->id) }}" class="btn btn-sm btn-primary"><i class="fas fa-eye"></i></a>
                                         </td>
                                     </tr>
+                                    @include('Dashboard.Patients.delete')
                                 @endforeach
                             </tbody>
                         </table>

@@ -44,7 +44,7 @@ class PatientController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return $this->patientRepository->show($id);
     }
 
     /**

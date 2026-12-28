@@ -42,7 +42,7 @@ class ReceiptController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return $this->receiptRepository->show($id);
     }
 
     /**

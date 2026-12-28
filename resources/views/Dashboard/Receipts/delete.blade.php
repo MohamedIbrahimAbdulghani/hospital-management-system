@@ -22,7 +22,7 @@
             <div class="del-icon"><i class="fa fa-trash"></i></div>
             <div class="del-title">{{ trans('invoices.confirm_title') }}</div>
             <p class="del-text">{{ trans('invoices.confirm_delete') }}</p>
-            <strong class="del-name">{{ $receipt->patients?->name ?? trans('receipts.unknown_patient') }} - {{ number_format($receipt->debit, 2) }}</strong>
+            <strong class="del-name">{{ $receipt->patients?->name ?? trans('receipts.unknown_patient') }} - {{ number_format($receipt->amount, 2) }}</strong>
 
             <form action="{{ route('admin.receipts.destroy', $receipt->id) }}" method="post" class="del-actions">
                 @csrf

@@ -51,6 +51,7 @@
                                     <td>
                                         <a href="{{ route('admin.payments.edit', $payment->id) }}" class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></a>
                                         <a class="btn btn-sm btn-danger" data-toggle="modal" href="#delete{{ $payment->id }}"><i class="las la-trash"></i></a>
+                                        <a href="{{ route('admin.payments.show', $payment->id) }}" class="btn btn-sm btn-success"><i class="fas fa-print"></i></a>
                                     </td>
                                 </tr>
                             @endforeach

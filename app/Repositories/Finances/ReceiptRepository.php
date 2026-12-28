@@ -26,6 +26,14 @@ class ReceiptRepository implements ReceiptRepositoryInterface {
         return view('Dashboard.Receipts.create', compact('patients', 'balances'));
     }
 
+    public function show($id)
+    {
+        $receipt = ReceiptAccount::findOrfail($id);
+
+        return view('Dashboard.Receipts.print', compact('receipt'));
+    }
+
+
     public function store($request)
     {
         DB::beginTransaction();

@@ -19,6 +19,7 @@ class SingleInvoices extends Component
     public $invoice_id, $delete_id, $locale;
     public $showTable = true;
     public $updateMode = false;
+    public $print_id;
 
     // عشان اللغة ماتتغيرش
     public function mount()
@@ -174,6 +175,11 @@ class SingleInvoices extends Component
         $this->done('danger', __('invoices.deleted'));
     }
 
+    public function print($id)
+    {
+        $this->print_id = $id;
+    }
+
     // التحقق من البيانات
     private function check()
     {
@@ -188,6 +194,7 @@ class SingleInvoices extends Component
 
         $this->redirect(url($this->locale . '/admin/single-invoices'));
     }
+
 
     public function render()
     {

@@ -27,6 +27,13 @@ class PaymentRepository implements PaymentRepositoryInterface {
         return view('Dashboard.Payments.create', compact('patients', 'balances'));
     }
 
+    public function show($id)
+    {
+        $payment = PaymentAccount::findOrfail($id);
+
+        return view('Dashboard.Payments.print', compact('payment'));
+    }
+
     public function store($request)
     {
         DB::beginTransaction();

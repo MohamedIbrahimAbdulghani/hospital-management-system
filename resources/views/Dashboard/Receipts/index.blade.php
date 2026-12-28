@@ -52,6 +52,7 @@
                                     <td>
                                         <a href="{{ route('admin.receipts.edit', $receipt->id) }}" class="btn btn-sm btn-primary"><i class="fas fa-edit"></i></a>
                                         <a class="btn btn-sm btn-danger" data-toggle="modal" href="#delete{{ $receipt->id }}"><i class="las la-trash"></i></a>
+                                        <a href="{{ route('admin.receipts.show', $receipt->id) }}" class="btn btn-sm btn-success"><i class="fas fa-print"></i></a>
                                     </td>
                                 </tr>
                             @endforeach

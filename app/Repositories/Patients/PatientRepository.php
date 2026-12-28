@@ -6,6 +6,9 @@ use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use App\Models\Patient;
+use App\Models\PatientAccount;
+use App\Models\ReceiptAccount;
+use App\Models\SingleInvoice;
 
 class PatientRepository implements PatientRepositoryInterface {
     public function index()
@@ -17,6 +20,18 @@ class PatientRepository implements PatientRepositoryInterface {
     public function create()
     {
         return view('Dashboard.Patients.create' );
+    }
+
+    public function show($id) {
+        $patient = Patient::findorfail($id);
+        $single_invoices = SingleInvoice::where('patient_id', $id)->get();
+        $receipt_accounts = ReceiptAccount::where('patient_id', $id)->get();
+        $patient_accounts = PatientAccount::orWhereNotNull('single_invoice_id')
+            ->orWhereNotNull('receipt_id')
+            ->orWhereNotNull('payment_id')
+            ->where('patient_id', $id)
+            ->get();
+        return view('Dashboard.Patients.show', compact('patient', 'single_invoices', 'receipt_accounts', 'patient_accounts'));
     }
 
     public function store($request)
