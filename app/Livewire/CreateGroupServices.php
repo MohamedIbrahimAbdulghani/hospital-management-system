@@ -246,7 +246,7 @@ class CreateGroupServices extends Component
 
         $afterDiscount = max(0, $total - (float) $this->discount_value);
 
-        return view('livewire.group_invoices.create-group-services', [
+        return view('livewire.group_services.create-group-services', [
             'groups' => Group::with('translations')->get(),
             'subtotal' => $total,
             'total' => $afterDiscount * (1 + (float) $this->taxes / 100),

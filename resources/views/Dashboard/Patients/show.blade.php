@@ -9,7 +9,7 @@
     <div class="breadcrumb-header justify-content-between">
         <div class="my-auto">
             <div class="d-flex">
-                <h4 class="my-auto mb-0 content-title">{{ trans('patients.patients') }}</h4>
+                <a href="{{ route('admin.patients.index') }}" class="text-dark"><h4 class="my-auto mb-0 content-title">{{ trans('patients.patients') }}</h4></a>
                 <span class="mt-1 mb-0 mr-2 text-muted tx-13">/ {{ trans('patients.patient_info') }}</span>
             </div>
         </div>

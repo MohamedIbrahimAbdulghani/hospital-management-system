@@ -57,6 +57,8 @@ Route::group([
 
             Route::view('single-invoices', 'livewire.single_invoices.index')->name('single-invoices');
 
+            Route::view('group-invoices', 'livewire.group_invoices.index')->name('group-invoices');
+
             Route::resource('receipts', ReceiptController::class);
 
             Route::resource('payments', PaymentController::class);
