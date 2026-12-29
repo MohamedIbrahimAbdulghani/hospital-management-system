@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Dashboard\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Repositories\Ambulances\AmbulanceRepositoryInterface;
+use App\Repositories\Admin\Ambulances\AmbulanceRepositoryInterface;
 use Illuminate\Http\Request;
 use App\Http\Requests\AmbulanceRequest;
 

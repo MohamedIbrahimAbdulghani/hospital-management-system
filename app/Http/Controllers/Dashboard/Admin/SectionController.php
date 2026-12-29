@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreSectionRequest;
 use App\Http\Requests\UpdateSectionRequest;
 use App\Http\Requests\DestroySectionRequest;
-use App\Repositories\Sections\SectionRepositoryInterface;
+use App\Repositories\Admin\Sections\SectionRepositoryInterface;
 
 class SectionController extends Controller
 {

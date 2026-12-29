@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePaymentRequest;
 use App\Http\Requests\StoreReceiptRequest;
 use App\Http\Requests\UpdatePaymentRequest;
-use App\Repositories\Finances\PaymentRepositoryInterface;
+use App\Repositories\Admin\Finances\PaymentRepositoryInterface;
 use Illuminate\Http\Request;
 
 class PaymentController extends Controller

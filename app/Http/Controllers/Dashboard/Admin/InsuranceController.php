@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Dashboard\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Repositories\Insurances\InsuranceRepositoryInterface;
+use App\Repositories\Admin\Insurances\InsuranceRepositoryInterface;
 use Illuminate\Http\Request;
 use App\Http\Requests\InsuranceRequest;
 

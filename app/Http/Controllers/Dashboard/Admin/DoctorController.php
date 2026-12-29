@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Doctor;
-use App\Repositories\Doctors\DoctorRepositoryInterface;
+use App\Repositories\Admin\Doctors\DoctorRepositoryInterface;
 use App\Http\Requests\DestroyDoctorRequest;
 use App\Http\Requests\StoreDoctorRequest;
 use App\Http\Requests\UpdateDoctorRequest;

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Dashboard\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PatientRequest;
-use App\Repositories\Patients\PatientRepositoryInterface;
+use App\Repositories\Admin\Patients\PatientRepositoryInterface;
 use Illuminate\Http\Request;
 
 class PatientController extends Controller

@@ -3,19 +3,19 @@
 namespace App\Http\Controllers\Dashboard\Doctor;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
+use App\Repositories\Doctor\DoctorRepositoryInterface;
 
 class DoctorController extends Controller
 {
-    public function index(): View
-    {
-        $doctor = Auth::user()
-            ->doctor()
-            ->with(['translations', 'user', 'section.translations', 'appointments.translations'])
-            ->first();
+    private $doctorRepository;
 
-        return view('Dashboard.Doctor.dashboard', compact('doctor'));
+    public function __construct(DoctorRepositoryInterface $doctorRepository)
+    {
+        $this->doctorRepository = $doctorRepository;
+    }
+
+    public function index()
+    {
+        return $this->doctorRepository->index();
     }
 }

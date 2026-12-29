@@ -2,23 +2,31 @@
 
 namespace App\Providers;
 
-use App\Repositories\Ambulances\AmbulanceRepository;
-use App\Repositories\Ambulances\AmbulanceRepositoryInterface;
-use App\Repositories\Doctors\DoctorRepository;
-use App\Repositories\Doctors\DoctorRepositoryInterface;
-use App\Repositories\Finances\PaymentRepository;
-use App\Repositories\Finances\PaymentRepositoryInterface;
-use App\Repositories\Finances\ReceiptRepository;
-use App\Repositories\Finances\ReceiptRepositoryInterface;
-use App\Repositories\Insurances\InsuranceRepository;
-use App\Repositories\Insurances\InsuranceRepositoryInterface;
-use App\Repositories\Patients\PatientRepository;
-use App\Repositories\Patients\PatientRepositoryInterface;
+use App\Repositories\Admin\Ambulances\AmbulanceRepository;
+use App\Repositories\Admin\Ambulances\AmbulanceRepositoryInterface;
+use App\Repositories\Admin\Doctors\DoctorRepository;
+use App\Repositories\Admin\Doctors\DoctorRepositoryInterface;
+use App\Repositories\Admin\Finances\PaymentRepository;
+use App\Repositories\Admin\Finances\PaymentRepositoryInterface;
+use App\Repositories\Admin\Finances\ReceiptRepository;
+use App\Repositories\Admin\Finances\ReceiptRepositoryInterface;
+use App\Repositories\Admin\Insurances\InsuranceRepository;
+use App\Repositories\Admin\Insurances\InsuranceRepositoryInterface;
+use App\Repositories\Admin\Patients\PatientRepository;
+use App\Repositories\Admin\Patients\PatientRepositoryInterface;
 use Illuminate\Support\ServiceProvider;
-use App\Repositories\Sections\SectionRepositoryInterface;
-use App\Repositories\Sections\SectionRepository;
-use App\Repositories\Services\ServicesRepository;
-use App\Repositories\Services\ServicesRepositoryInterface;
+use App\Repositories\Admin\Sections\SectionRepositoryInterface;
+use App\Repositories\Admin\Sections\SectionRepository;
+use App\Repositories\Admin\Services\ServicesRepository;
+use App\Repositories\Admin\Services\ServicesRepositoryInterface;
+
+use App\Repositories\Doctor\DoctorRepository as DoctorPortalRepository;
+use App\Repositories\Doctor\DoctorRepositoryInterface as DoctorPortalRepositoryInterface;
+
+use App\Repositories\Doctor\DiagnosisRepository;
+use App\Repositories\Doctor\DiagnosisRepositoryInterface;
+use App\Repositories\Doctor\DoctorInvoiceRepository as DoctorInvoiceRepository;
+use App\Repositories\Doctor\DoctorInvoiceRepositoryInterface as DoctorInvoiceRepositoryInterface;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -74,6 +82,23 @@ class RepositoryServiceProvider extends ServiceProvider
             PaymentRepositoryInterface::class,
             PaymentRepository::class
         );
+
+        //--------------------------------  Doctor ------------------------------
+        $this->app->bind(
+            DoctorPortalRepositoryInterface::class,
+            DoctorPortalRepository::class
+        );
+
+        $this->app->bind(
+            DoctorInvoiceRepositoryInterface::class,
+            DoctorInvoiceRepository::class
+        );
+
+        $this->app->bind(
+            DiagnosisRepositoryInterface::class,
+            DiagnosisRepository::class
+        );
+
     }
 
     /**

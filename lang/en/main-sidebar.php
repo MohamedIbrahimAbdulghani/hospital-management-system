@@ -163,5 +163,9 @@ return [
     'accounting' => 'Accounting',
     'receipt' => 'Receipt',
     'payment' => 'Payment',
+    'examinations' => 'Examinations',
+    'examinations_list' => 'Examinations List',
+    'completed_examinations' => 'Completed Examinations',
+    'reviews_list' => 'Reviews List',
 
 ];

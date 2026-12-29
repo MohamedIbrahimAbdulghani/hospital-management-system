@@ -162,6 +162,9 @@ return [
     'accounting' => 'الحسابات',
     'receipt' => 'سند قبض',
     'payment' => 'سند صرف',
-
+    'examinations' => 'الكشوفات',
+    'examinations_list' => 'قائمة الكشوفات',
+    'completed_examinations' => 'قائمة الكشوفات المكتملة',
+    'reviews_list' => 'قائمة المراجعات',
 
 ];

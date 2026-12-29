@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Dashboard\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSingleServiceRequest;
 use App\Http\Requests\UpdateSingleServiceRequest;
-use App\Repositories\Services\ServicesRepositoryInterface;
+use App\Repositories\Admin\Services\ServicesRepositoryInterface;
 use Illuminate\Http\Request;
 
 class SingleServiceController extends Controller
