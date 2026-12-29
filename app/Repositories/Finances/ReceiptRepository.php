@@ -14,7 +14,7 @@ class ReceiptRepository implements ReceiptRepositoryInterface {
     {
         // Eager load patients
         $receipts = ReceiptAccount::with('patients')->latest()->get();
-        return view('Dashboard.Receipts.index', compact('receipts'));
+        return view('Dashboard.Admin.Receipts.index', compact('receipts'));
     }
 
     public function create()
@@ -23,14 +23,14 @@ class ReceiptRepository implements ReceiptRepositoryInterface {
 
         $balances = $this->patientBalances();
 
-        return view('Dashboard.Receipts.create', compact('patients', 'balances'));
+        return view('Dashboard.Admin.Receipts.create', compact('patients', 'balances'));
     }
 
     public function show($id)
     {
         $receipt = ReceiptAccount::findOrfail($id);
 
-        return view('Dashboard.Receipts.print', compact('receipt'));
+        return view('Dashboard.Admin.Receipts.print', compact('receipt'));
     }
 
 
@@ -79,7 +79,7 @@ class ReceiptRepository implements ReceiptRepositoryInterface {
         $patients = Patient::all();
         $balances = $this->patientBalances();
 
-        return view('Dashboard.Receipts.edit', compact('receipt_accounts', 'patients', 'balances'));
+        return view('Dashboard.Admin.Receipts.edit', compact('receipt_accounts', 'patients', 'balances'));
     }
 
     public function update($request)

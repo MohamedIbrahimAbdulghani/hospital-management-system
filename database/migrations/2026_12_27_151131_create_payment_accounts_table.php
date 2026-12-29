@@ -26,8 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('payment_accounts', function (Blueprint $table) {
-            //
-        });
+        Schema::dropIfExists('payment_accounts');
     }
 };

@@ -18,13 +18,13 @@ class DoctorRepository implements DoctorRepositoryInterface {
     public function index()
     {
         $doctors = Doctor::all();
-        return view('Dashboard.Doctors.index', compact('doctors'));
+        return view('Dashboard.Admin.Doctors.index', compact('doctors'));
     }
     public function create()
     {
         $sections = Section::all();
         $appointments = Appointment::all();
-        return view('Dashboard.Doctors.create', compact('sections', 'appointments'));
+        return view('Dashboard.Admin.Doctors.create', compact('sections', 'appointments'));
     }
     public function store($request)
     {
@@ -65,7 +65,7 @@ class DoctorRepository implements DoctorRepositoryInterface {
         $doctor = Doctor::findOrFail($id);
         $sections = Section::all();
         $appointments = Appointment::all();
-        return view('Dashboard.Doctors.edit', compact('doctor', 'sections', 'appointments'));
+        return view('Dashboard.Admin.Doctors.edit', compact('doctor', 'sections', 'appointments'));
     }
     public function update($request, $id) {
         DB::beginTransaction();

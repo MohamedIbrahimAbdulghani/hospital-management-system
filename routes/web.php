@@ -41,7 +41,6 @@ Route::group([
         return Route::post($path, $handle);
     });
 
-
     // صفحة تسجيل الدخول الموحدة ببادئة اللغة (/ar/login أو /en/login)
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])
         ->middleware(['guest:'.config('fortify.guard')])

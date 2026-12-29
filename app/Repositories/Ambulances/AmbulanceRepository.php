@@ -8,11 +8,11 @@ class AmbulanceRepository implements AmbulanceRepositoryInterface {
     public function index()
     {
         $ambulances = Ambulance::all();
-        return view('Dashboard.Ambulances.index', compact('ambulances'));
+        return view('Dashboard.Admin.Ambulances.index', compact('ambulances'));
     }
     public function create()
     {
-        return view('Dashboard.Ambulances.create');
+        return view('Dashboard.Admin.Ambulances.create');
     }
     public function store($request)
     {
@@ -40,7 +40,7 @@ class AmbulanceRepository implements AmbulanceRepositoryInterface {
     }
     public function edit($id) {
         $ambulance = Ambulance::findOrFail($id);
-        return view('Dashboard.Ambulances.edit', compact('ambulance'));
+        return view('Dashboard.Admin.Ambulances.edit', compact('ambulance'));
     }
     public function update($request) {
         try {

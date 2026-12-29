@@ -16,9 +16,9 @@
                 <h1 class="invoice-title">{{ __('invoices.invoice_group') }}</h1>
                 <div class="billed-from">
                     <h6>{{ __('print.hospital') }}</h6>
-                    <p>{{ __('print.address') }}<br>
-                        {{ __('print.phone') }}: <span dir="ltr">011111111</span><br>
-                        {{ __('print.email') }}: Hospital@gmail.com</p>
+                    <p>{{ $settings->hospital_address }}<br>
+                        {{ __('print.phone') }}: <span dir="ltr">{{ $settings->hotline_phone }}</span><br>
+                        {{ __('print.email') }}: {{ $settings->hospital_email }}</p>
                 </div>
             </div>
             <div class="row mg-t-20">

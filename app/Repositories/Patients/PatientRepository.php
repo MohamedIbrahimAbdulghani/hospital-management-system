@@ -5,33 +5,38 @@ namespace App\Repositories\Patients;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use App\Models\Invoice;
 use App\Models\Patient;
 use App\Models\PatientAccount;
 use App\Models\ReceiptAccount;
-use App\Models\SingleInvoice;
 
 class PatientRepository implements PatientRepositoryInterface {
     public function index()
     {
         $patients = Patient::all();
-        return view('Dashboard.Patients.index', compact('patients'));
+        return view('Dashboard.Admin.Patients.index', compact('patients'));
     }
 
     public function create()
     {
-        return view('Dashboard.Patients.create' );
+        return view('Dashboard.Admin.Patients.create' );
     }
 
     public function show($id) {
         $patient = Patient::findorfail($id);
-        $single_invoices = SingleInvoice::where('patient_id', $id)->get();
-        $receipt_accounts = ReceiptAccount::where('patient_id', $id)->get();
-        $patient_accounts = PatientAccount::orWhereNotNull('single_invoice_id')
-            ->orWhereNotNull('receipt_id')
-            ->orWhereNotNull('payment_id')
+        $single_invoices = Invoice::with(['service', 'group'])
             ->where('patient_id', $id)
             ->get();
-        return view('Dashboard.Patients.show', compact('patient', 'single_invoices', 'receipt_accounts', 'patient_accounts'));
+        $receipt_accounts = ReceiptAccount::where('patient_id', $id)->get();
+        $patient_accounts = PatientAccount::with(['invoice.service', 'invoice.group', 'receipt_account', 'payment_account'])
+            ->where('patient_id', $id)
+            ->where(function ($query) {
+                $query->whereNotNull('invoice_id')
+                    ->orWhereNotNull('receipt_id')
+                    ->orWhereNotNull('payment_id');
+            })
+            ->get();
+        return view('Dashboard.Admin.Patients.show', compact('patient', 'single_invoices', 'receipt_accounts', 'patient_accounts'));
     }
 
     public function store($request)
@@ -82,7 +87,7 @@ class PatientRepository implements PatientRepositoryInterface {
     public function edit($id) {
         $patient = Patient::with(['user', 'translations'])->findOrFail($id);
 
-        return view('Dashboard.Patients.edit', compact('patient'));
+        return view('Dashboard.Admin.Patients.edit', compact('patient'));
     }
     public function update($request)
     {

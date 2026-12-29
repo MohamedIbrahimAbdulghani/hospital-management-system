@@ -82,4 +82,19 @@ return [
         'invalid_request'       => 'Invalid request',
         'select_at_least_one'   => 'Select at least one doctor',
     ],
+
+    // Doctor Dashboard
+    'dashboard' => [
+        'page_title'       => 'Doctor Portal - Hospital',
+        'portal_title'     => 'Doctor Portal',
+        'welcome'          => 'Welcome',
+        'working_days'     => 'Working Days',
+        'no_section'       => 'Not Assigned',
+        'no_working_days'  => 'No working days assigned yet',
+        'profile_card'     => 'Doctor Profile & Work Schedule',
+        'profile_subtitle' => 'View your registered details, medical section, and weekly working days',
+        'days_count'       => 'Working Days Count',
+        'no_profile_title' => 'No Doctor Profile Found',
+        'no_profile_body'  => 'Your account is not linked to a doctor record yet. Please contact the hospital administration to complete your profile.',
+    ],
 ];

@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PaymentAccount extends Model
 {
+    protected $guarded = [];
+
     // Payment voucher belongs to one patient
     public function patients(): BelongsTo
     {

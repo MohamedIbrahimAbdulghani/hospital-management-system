@@ -21,7 +21,7 @@
     @endif
 
     @if($show_table)
-        @include('Dashboard.Services.Group_Services.index')
+        @include('Dashboard.Admin.Services.Group_Services.index')
     @else
         <form wire:submit.prevent="saveGroup" autocomplete="off">
             @csrf

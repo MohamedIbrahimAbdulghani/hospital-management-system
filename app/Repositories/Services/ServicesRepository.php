@@ -8,7 +8,7 @@ use App\Models\Service;
 class ServicesRepository  implements ServicesRepositoryInterface {
     public function index() {
         $services = Service::all();
-        return view('Dashboard.Services.Single_Service.index', compact('services'));
+        return view('Dashboard.Admin.Services.Single_Service.index', compact('services'));
     }
 
     public function create() {

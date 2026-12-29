@@ -17,9 +17,9 @@
                 <h1 class="invoice-title">{{ trans('invoices.invoice_service') }}</h1>
                 <div class="billed-from">
                     <h6>{{ trans('print.hospital') }}</h6>
-                    <p>{{ trans('print.address') }}<br>
-                        {{ trans('print.phone') }}: <span dir="ltr">011111111</span><br>
-                        {{ trans('print.email') }}: Hospital@gmail.com</p>
+                    <p>{{ $settings->hospital_address }}<br>
+                        {{ trans('print.phone') }}: <span dir="ltr">{{ $settings->hotline_phone }}</span><br>
+                        {{ trans('print.email') }}: {{ $settings->hospital_email }}</p>
                 </div><!-- billed-from -->
             </div><!-- invoice-header -->
             <div class="row mg-t-20">

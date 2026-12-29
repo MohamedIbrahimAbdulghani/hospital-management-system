@@ -15,7 +15,7 @@ class PaymentRepository implements PaymentRepositoryInterface {
     {
         // Eager load patients
         $payments = PaymentAccount::with('patients')->latest()->get();
-        return view('Dashboard.Payments.index', compact('payments'));
+        return view('Dashboard.Admin.Payments.index', compact('payments'));
     }
 
     public function create()
@@ -24,14 +24,14 @@ class PaymentRepository implements PaymentRepositoryInterface {
 
         $balances = $this->patientBalances();
 
-        return view('Dashboard.Payments.create', compact('patients', 'balances'));
+        return view('Dashboard.Admin.Payments.create', compact('patients', 'balances'));
     }
 
     public function show($id)
     {
         $payment = PaymentAccount::findOrfail($id);
 
-        return view('Dashboard.Payments.print', compact('payment'));
+        return view('Dashboard.Admin.Payments.print', compact('payment'));
     }
 
     public function store($request)
@@ -79,7 +79,7 @@ class PaymentRepository implements PaymentRepositoryInterface {
         $patients = Patient::all();
         $balances = $this->patientBalances();
 
-        return view('Dashboard.Payments.edit', compact('payment_accounts', 'patients', 'balances'));
+        return view('Dashboard.Admin.Payments.edit', compact('payment_accounts', 'patients', 'balances'));
     }
 
     public function update($request)

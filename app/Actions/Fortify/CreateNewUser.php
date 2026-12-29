@@ -91,7 +91,7 @@ class CreateNewUser implements CreatesNewUsers
                 'phone' => trim($input['phone']),
                 'password' => Hash::make($input['password']),
                 'role' => 'patient',
-                'is_active' => true,
+                'status' => true,
                 'must_change_password' => false,
             ]);
 

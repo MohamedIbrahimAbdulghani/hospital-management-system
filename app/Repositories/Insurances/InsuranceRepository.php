@@ -8,12 +8,12 @@ class InsuranceRepository implements InsuranceRepositoryInterface {
     public function index()
     {
         $insurances = Insurance::all();
-        return view('Dashboard.Insurances.index', compact('insurances'));
+        return view('Dashboard.Admin.Insurances.index', compact('insurances'));
     }
 
     public function create()
     {
-        return view('Dashboard.Insurances.create' );
+        return view('Dashboard.Admin.Insurances.create' );
     }
 
     public function store($request)
@@ -42,7 +42,7 @@ class InsuranceRepository implements InsuranceRepositoryInterface {
 
     public function edit($id) {
         $insurances = Insurance::findOrFail($id);
-        return view('Dashboard.insurances.edit', compact('insurances'));
+        return view('Dashboard.Admin.insurances.edit', compact('insurances'));
     }
     public function update($request)
     {

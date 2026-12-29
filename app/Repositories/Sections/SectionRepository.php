@@ -10,14 +10,14 @@ class SectionRepository implements SectionRepositoryInterface {
     public function index()
     {
         $sections = Section::all();
-        return view('Dashboard.Sections.index', compact('sections'));
+        return view('Dashboard.Admin.Sections.index', compact('sections'));
     }
 
     public function show($id)
     {
         $section = Section::with(['doctors.user', 'doctors.appointments'])->findOrFail($id);
         $doctors = $section->doctors;
-        return view('Dashboard.Sections.show_doctors', compact('doctors', 'section'));
+        return view('Dashboard.Admin.Sections.show_doctors', compact('doctors', 'section'));
     }
 
     public function store($request)

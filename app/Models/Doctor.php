@@ -41,10 +41,8 @@ class Doctor extends Model implements TranslatableContract
     {
         return [
             'status' => 'boolean',
-            'consultation_fee' => 'decimal:2',
             'rating' => 'decimal:2',
             'experience_years' => 'integer',
-            'appointments_per_day' => 'integer',
             'sort_order' => 'integer',
         ];
     }

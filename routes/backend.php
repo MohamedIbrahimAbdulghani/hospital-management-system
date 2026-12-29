@@ -1,17 +1,18 @@
 <?php
 
-use App\Http\Controllers\Dashboard\AdminDashboardController;
-use App\Http\Controllers\Dashboard\AdminSettingsController;
-use App\Http\Controllers\Dashboard\AmbulanceController;
-use App\Http\Controllers\Dashboard\DoctorController;
+use App\Http\Controllers\Dashboard\Admin\AdminDashboardController;
+use App\Http\Controllers\Dashboard\Admin\AdminSettingsController;
+use App\Http\Controllers\Dashboard\Admin\AmbulanceController;
+use App\Http\Controllers\Dashboard\Admin\DoctorController;
 use App\Http\Controllers\Dashboard\HrDashboardController;
-use App\Http\Controllers\Dashboard\InsuranceController;
-use App\Http\Controllers\Dashboard\PatientController;
+use App\Http\Controllers\Dashboard\Admin\InsuranceController;
+use App\Http\Controllers\Dashboard\Admin\PatientController;
 use App\Http\Controllers\Dashboard\PatientDashboardController;
-use App\Http\Controllers\Dashboard\PaymentController;
-use App\Http\Controllers\Dashboard\ReceiptController;
-use App\Http\Controllers\Dashboard\SectionController;
-use App\Http\Controllers\Dashboard\SingleServiceController;
+use App\Http\Controllers\Dashboard\Admin\PaymentController;
+use App\Http\Controllers\Dashboard\Admin\ReceiptController;
+use App\Http\Controllers\Dashboard\Admin\SectionController;
+use App\Http\Controllers\Dashboard\Admin\SingleServiceController;
+use App\Http\Controllers\Dashboard\Doctor\DoctorController as DoctorDoctorController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -47,7 +48,7 @@ Route::group([
 
             Route::resource('services', SingleServiceController::class);
 
-            Route::view('/group-services/create', 'Dashboard.Services.Group_Services.create')->name('group-services.create');
+            Route::view('/group-services/create', 'Dashboard.Admin.Services.Group_Services.create')->name('group-services.create');
 
             Route::resource('insurances', InsuranceController::class);
 
@@ -76,7 +77,7 @@ Route::group([
         ->prefix('doctor')
         ->name('doctor.')
         ->group(function () {
-            Route::get('/dashboard', [DoctorController::class, 'index'])->name('dashboard');
+            Route::get('/dashboard', [DoctorDoctorController::class, 'index'])->name('dashboard');
         });
 
     // تحويل المسار القديم لبوابة الطبيب
