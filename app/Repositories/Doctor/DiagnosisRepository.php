@@ -3,8 +3,11 @@
 namespace App\Repositories\Doctor;
 
 use App\Models\Diagnostic;
+use App\Models\Doctor;
 use App\Models\Invoice;
 use App\Models\Patient;
+use App\Models\Ray;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class DiagnosisRepository implements DiagnosisRepositoryInterface
@@ -77,7 +80,17 @@ class DiagnosisRepository implements DiagnosisRepositoryInterface
             ->with(['doctor', 'invoice.service', 'invoice.group'])
             ->latest()
             ->get();
+        $patient_rays = Ray::where('patient_id', $id)
+            ->with('doctor')
+            ->latest()
+            ->get();
+        $currentDoctor = Doctor::where('user_id', Auth::id())->first();
 
-        return view('Dashboard.Doctor.Invoices.patient_details', compact('patient', 'patient_records'));
+        return view('Dashboard.Doctor.Invoices.patient_details', compact(
+            'patient',
+            'patient_records',
+            'patient_rays',
+            'currentDoctor'
+        ));
     }
 }

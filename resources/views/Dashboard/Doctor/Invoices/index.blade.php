@@ -87,6 +87,13 @@
                                             @else
                                                 <span class="badge badge-success">{{ __('invoices.status_completed') }}</span>
                                             @endif
+                                            @if ($invoice->rays_count > 0)
+                                                <div>
+                                                    <span class="badge badge-info mt-1">
+                                                        <i class="fas fa-x-ray ml-1"></i> {{ __('invoices.radiology') }} ({{ $invoice->rays_count }})
+                                                    </span>
+                                                </div>
+                                            @endif
                                         </td>
                                         @if (! empty($showReviewDate))
                                             <td>{{ $invoice->latestDiagnostic?->review_date ?? '-' }}</td>
@@ -118,6 +125,7 @@
                                     </tr>
                                     @include('Dashboard.Doctor.Invoices.add_diagnosis')
                                     @include('Dashboard.Doctor.Invoices.add_review')
+                                    @include('Dashboard.Doctor.Invoices.xray_conversion')
                                 @endforeach
                             </tbody>
                         </table>

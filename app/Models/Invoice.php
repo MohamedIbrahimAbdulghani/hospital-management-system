@@ -51,4 +51,9 @@ class Invoice extends Model
     {
         return $this->hasOne(Diagnostic::class)->latestOfMany();
     }
+
+    public function rays(): HasMany
+    {
+        return $this->hasMany(Ray::class);
+    }
 }

@@ -46,6 +46,7 @@ class DoctorInvoiceRepository implements DoctorInvoiceRepositoryInterface
         return Invoice::where('doctor_id', $doctor->id)
             ->where('invoice_status', $status)
             ->with(['patient', 'service', 'group', 'section', 'latestDiagnostic'])
+            ->withCount('rays')
             ->latest()
             ->get();
     }

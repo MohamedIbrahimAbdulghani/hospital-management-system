@@ -54,6 +54,13 @@ return [
     'date' => 'Date',
     'patient_review' => 'Schedule Patient Review',
     'review_date' => 'Review Date',
+    'ray_description' => 'Required Radiology Details',
+    'radiology' => 'Radiology',
+    'laboratory' => 'Laboratory',
+    'edit_ray' => 'Edit Radiology Request',
+    'delete_ray' => 'Delete Radiology Request',
+    'confirm_delete_ray' => 'Are you sure you want to delete this radiology request?',
+    'not_authorized_ray' => 'You are not authorized to modify or delete a radiology request created by another doctor.',
 
     'validation' => [
         'required' => 'The :attribute field is required.',
@@ -75,5 +82,7 @@ return [
         'doctor_exists' => 'The selected doctor does not exist.',
         'review_date_required' => 'The review date is required.',
         'review_date_date' => 'Please enter a valid review date.',
+        'ray_description_required' => 'The radiology details field is required.',
+        'ray_description_string' => 'The radiology details must be a string.',
     ],
 ];

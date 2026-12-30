@@ -3,6 +3,7 @@
 use App\Http\Controllers\Dashboard\Doctor\DiagnosisController;
 use App\Http\Controllers\Dashboard\Doctor\DoctorController;
 use App\Http\Controllers\Dashboard\Doctor\InvoiceController;
+use App\Http\Controllers\Dashboard\Doctor\RayController;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 
@@ -27,6 +28,7 @@ Route::group([
             Route::get('/review_invoices', [InvoiceController::class, 'reviewInvoices'])->name('review_invoices');
             Route::resource('diagnostics', DiagnosisController::class);
             Route::post('/add-review', [DiagnosisController::class, 'addReview'])->name('add_review');
+            Route::resource('rays', RayController::class);
         });
 
     // تحويل المسار القديم لبوابة الطبيب

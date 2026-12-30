@@ -54,6 +54,13 @@ return [
     'date' => 'التاريخ',
     'patient_review' => 'تحديد مراجعة المريض',
     'review_date' => 'تاريخ المراجعة',
+    'ray_description' => 'المطلوب للأشعة',
+    'radiology' => 'الأشعة',
+    'laboratory' => 'المختبر',
+    'edit_ray' => 'تعديل الأشعة',
+    'delete_ray' => 'حذف الأشعة',
+    'confirm_delete_ray' => 'هل أنت متأكد من حذف طلب الأشعة؟',
+    'not_authorized_ray' => 'غير مسموح لك بتعديل أو حذف أشعة لم تقم بطلبها.',
 
     'validation' => [
         'required' => 'حقل :attribute مطلوب.',
@@ -75,5 +82,7 @@ return [
         'doctor_exists' => 'الطبيب المختار غير موجود.',
         'review_date_required' => 'تاريخ المراجعة مطلوب.',
         'review_date_date' => 'تاريخ المراجعة غير صالح.',
+        'ray_description_required' => 'حقل تفاصيل الأشعة مطلوب.',
+        'ray_description_string' => 'حقل تفاصيل الأشعة يجب أن يكون نصاً.',
     ],
 ];
