@@ -61,6 +61,11 @@ return [
     'delete_ray' => 'Delete Radiology Request',
     'confirm_delete_ray' => 'Are you sure you want to delete this radiology request?',
     'not_authorized_ray' => 'You are not authorized to modify or delete a radiology request created by another doctor.',
+    'lab_description' => 'Required Lab Tests',
+    'edit_lab' => 'Edit Laboratory Request',
+    'delete_lab' => 'Delete Laboratory Request',
+    'confirm_delete_lab' => 'Are you sure you want to delete this laboratory request?',
+    'not_authorized_lab' => 'You are not authorized to modify or delete a laboratory request created by another doctor.',
 
     'validation' => [
         'required' => 'The :attribute field is required.',
@@ -84,5 +89,7 @@ return [
         'review_date_date' => 'Please enter a valid review date.',
         'ray_description_required' => 'The radiology details field is required.',
         'ray_description_string' => 'The radiology details must be a string.',
+        'lab_description_required' => 'The required lab tests field is required.',
+        'lab_description_string' => 'The required lab tests must be a string.',
     ],
 ];

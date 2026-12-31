@@ -123,9 +123,10 @@
                                             </div>
                                         </td>
                                     </tr>
-                                    @include('Dashboard.Doctor.Invoices.add_diagnosis')
-                                    @include('Dashboard.Doctor.Invoices.add_review')
-                                    @include('Dashboard.Doctor.Invoices.xray_conversion')
+                                    @include('Dashboard.Doctor.Invoices.Diagnostics.add_diagnosis')
+                                    @include('Dashboard.Doctor.Invoices.Diagnostics.add_review')
+                                    @include('Dashboard.Doctor.Invoices.Rays.xray_conversion')
+                                    @include('Dashboard.Doctor.Invoices.Laboratories.laboratorie_conversion')
                                 @endforeach
                             </tbody>
                         </table>

@@ -95,6 +95,7 @@
                                     <li>
                                         <a href="#tab_laboratory" class="nav-link" data-toggle="tab">
                                             <i class="fas fa-flask ml-1"></i> {{ __('invoices.laboratory') }}
+                                            <span class="badge badge-pill badge-warning mr-1">{{ $patient_laboratories->count() }}</span>
                                         </a>
                                     </li>
                                 </ul>
@@ -178,8 +179,8 @@
                                                         </td>
                                                     </tr>
                                                     @if ($currentDoctor && $ray->doctor_id === $currentDoctor->id)
-                                                        @include('Dashboard.Doctor.Invoices.edit_ray')
-                                                        @include('Dashboard.Doctor.Invoices.delete_ray')
+                                                        @include('Dashboard.Doctor.Invoices.Rays.edit_ray')
+                                                        @include('Dashboard.Doctor.Invoices.Rays.delete_ray')
                                                     @endif
                                                 @empty
                                                     <tr>
@@ -193,8 +194,48 @@
 
                                 {{-- Tab 3: المختبر --}}
                                 <div class="tab-pane" id="tab_laboratory">
-                                    <div class="alert alert-info text-center mb-0">
-                                        {{ __('patients.no_data') }}
+                                    <div class="table-responsive">
+                                        <table class="table text-center table-hover text-md-nowrap">
+                                            <thead>
+                                                <tr class="table-secondary">
+                                                    <th>#</th>
+                                                    <th>{{ __('invoices.lab_description') }}</th>
+                                                    <th>{{ __('invoices.doctor_name') }}</th>
+                                                    <th>{{ __('invoices.date') }}</th>
+                                                    <th>{{ __('invoices.actions') }}</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @forelse ($patient_laboratories as $laboratory)
+                                                    <tr>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td>{{ $laboratory->description }}</td>
+                                                        <td>{{ $laboratory->doctor?->name }}</td>
+                                                        <td>{{ $laboratory->created_at?->format('Y-m-d') }}</td>
+                                                        <td>
+                                                            @if ($currentDoctor && $laboratory->doctor_id === $currentDoctor->id)
+                                                                <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#edit_laboratory{{ $laboratory->id }}">
+                                                                    <i class="fas fa-edit"></i>
+                                                                </button>
+                                                                <button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#delete_laboratory{{ $laboratory->id }}">
+                                                                    <i class="fas fa-trash"></i>
+                                                                </button>
+                                                            @else
+                                                                <span class="text-muted">-</span>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                    @if ($currentDoctor && $laboratory->doctor_id === $currentDoctor->id)
+                                                        @include('Dashboard.Doctor.Invoices.Laboratories.edit_laboratory')
+                                                        @include('Dashboard.Doctor.Invoices.Laboratories.delete_laboratory')
+                                                    @endif
+                                                @empty
+                                                    <tr>
+                                                        <td colspan="5" class="text-muted">{{ __('patients.no_data') }}</td>
+                                                    </tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
                                     </div>
                                 </div>
                             </div>

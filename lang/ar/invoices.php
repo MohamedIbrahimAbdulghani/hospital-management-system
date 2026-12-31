@@ -61,6 +61,11 @@ return [
     'delete_ray' => 'حذف الأشعة',
     'confirm_delete_ray' => 'هل أنت متأكد من حذف طلب الأشعة؟',
     'not_authorized_ray' => 'غير مسموح لك بتعديل أو حذف أشعة لم تقم بطلبها.',
+    'lab_description' => 'التحاليل المطلوبة',
+    'edit_lab' => 'تعديل طلب المختبر',
+    'delete_lab' => 'حذف طلب المختبر',
+    'confirm_delete_lab' => 'هل أنت متأكد من حذف طلب المختبر؟',
+    'not_authorized_lab' => 'غير مسموح لك بتعديل أو حذف طلب مختبر لم تقم بطلبه.',
 
     'validation' => [
         'required' => 'حقل :attribute مطلوب.',
@@ -84,5 +89,7 @@ return [
         'review_date_date' => 'تاريخ المراجعة غير صالح.',
         'ray_description_required' => 'حقل تفاصيل الأشعة مطلوب.',
         'ray_description_string' => 'حقل تفاصيل الأشعة يجب أن يكون نصاً.',
+        'lab_description_required' => 'حقل التحاليل المطلوبة مطلوب.',
+        'lab_description_string' => 'حقل التحاليل المطلوبة يجب أن يكون نصاً.',
     ],
 ];

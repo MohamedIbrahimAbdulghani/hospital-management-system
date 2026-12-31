@@ -25,6 +25,8 @@ use App\Repositories\Doctor\DoctorRepositoryInterface as DoctorPortalRepositoryI
 
 use App\Repositories\Doctor\DiagnosisRepository;
 use App\Repositories\Doctor\DiagnosisRepositoryInterface;
+use App\Repositories\Doctor\LaboratoryRepository;
+use App\Repositories\Doctor\LaboratoryRepositoryInterface;
 use App\Repositories\Doctor\DoctorInvoiceRepository as DoctorInvoiceRepository;
 use App\Repositories\Doctor\DoctorInvoiceRepositoryInterface as DoctorInvoiceRepositoryInterface;
 use App\Repositories\Doctor\RayRepository;
@@ -104,6 +106,11 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(
             RayRepositoryInterface::class,
             RayRepository::class
+        );
+
+        $this->app->bind(
+            LaboratoryRepositoryInterface::class,
+            LaboratoryRepository::class
         );
 
     }
