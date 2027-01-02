@@ -167,5 +167,10 @@ return [
     'examinations_list' => 'Examinations List',
     'completed_examinations' => 'Completed Examinations',
     'reviews_list' => 'Reviews List',
+    'radiology' => 'Radiology',
+    'ray_employees_list' => 'Employees List',
+    'ray_examinations_list' => 'Examinations List',
+    'doctor_examinations' => 'Doctor Examinations',
+    'ray_examinations' => 'Radiology Examinations',
 
 ];

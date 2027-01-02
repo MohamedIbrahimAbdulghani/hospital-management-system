@@ -26,6 +26,7 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::middleware('web')->group(base_path('routes/doctor.php'));
             Route::middleware('web')->group(base_path('routes/hr.php'));
             Route::middleware('web')->group(base_path('routes/patient.php'));
+            Route::middleware('web')->group(base_path('routes/ray_employee.php'));
         },
         commands: __DIR__.'/../routes/console.php',
         health: '/up',

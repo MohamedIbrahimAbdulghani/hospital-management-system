@@ -144,5 +144,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'process_payments',
             'chat_direct',
         ]);
+
+        // 7. Ray Employee Role
+        Role::firstOrCreate(['name' => UserRole::RAY_EMPLOYEE->value, 'guard_name' => 'web']);
     }
 }

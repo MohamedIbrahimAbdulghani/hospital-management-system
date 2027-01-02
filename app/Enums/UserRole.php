@@ -8,6 +8,7 @@ enum UserRole: string
     case DOCTOR = 'doctor';
     case HR = 'hr';
     case PATIENT = 'patient';
+    case RAY_EMPLOYEE = 'ray_employee';
 
     /**
      * Get a human-readable translated label for the role.
@@ -19,6 +20,7 @@ enum UserRole: string
             self::DOCTOR => __('Doctor'),
             self::HR => __('HR Staff'),
             self::PATIENT => __('Patient'),
+            self::RAY_EMPLOYEE => __('Ray Employee'),
         };
     }
 

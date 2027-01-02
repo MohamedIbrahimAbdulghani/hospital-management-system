@@ -8,7 +8,7 @@
 <li class="slide">
     <a class="side-menu__item" data-toggle="slide" href="javascript:void(0);">
         <i class="side-menu__icon fas fa-stethoscope"></i>
-        <span class="side-menu__label">{{ __('main-sidebar.examinations') }}</span>
+        <span class="side-menu__label">{{ __('main-sidebar.doctor_examinations') }}</span>
         <i class="angle fe fe-chevron-down"></i>
     </a>
     <ul class="slide-menu">

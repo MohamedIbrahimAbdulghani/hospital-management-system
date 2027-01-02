@@ -14,6 +14,8 @@ use App\Repositories\Admin\Insurances\InsuranceRepository;
 use App\Repositories\Admin\Insurances\InsuranceRepositoryInterface;
 use App\Repositories\Admin\Patients\PatientRepository;
 use App\Repositories\Admin\Patients\PatientRepositoryInterface;
+use App\Repositories\Admin\RayEmployees\RayEmployeeRepository;
+use App\Repositories\Admin\RayEmployees\RayEmployeeRepositoryInterface;
 use Illuminate\Support\ServiceProvider;
 use App\Repositories\Admin\Sections\SectionRepositoryInterface;
 use App\Repositories\Admin\Sections\SectionRepository;
@@ -31,6 +33,8 @@ use App\Repositories\Doctor\DoctorInvoiceRepository as DoctorInvoiceRepository;
 use App\Repositories\Doctor\DoctorInvoiceRepositoryInterface as DoctorInvoiceRepositoryInterface;
 use App\Repositories\Doctor\RayRepository;
 use App\Repositories\Doctor\RayRepositoryInterface;
+use App\Repositories\RayEmployee\InvoicesRepository as RayEmployeeInvoicesRepository;
+use App\Repositories\RayEmployee\InvoicesRepositoryInterface as RayEmployeeInvoicesRepositoryInterface;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -75,6 +79,12 @@ class RepositoryServiceProvider extends ServiceProvider
             PatientRepository::class
         );
 
+        // Ray Employees
+        $this->app->bind(
+            RayEmployeeRepositoryInterface::class,
+            RayEmployeeRepository::class
+        );
+
         // Receipt
         $this->app->bind(
             ReceiptRepositoryInterface::class,
@@ -111,6 +121,12 @@ class RepositoryServiceProvider extends ServiceProvider
         $this->app->bind(
             LaboratoryRepositoryInterface::class,
             LaboratoryRepository::class
+        );
+
+        //--------------------------------  Ray Employee Portal ------------------------------
+        $this->app->bind(
+            RayEmployeeInvoicesRepositoryInterface::class,
+            RayEmployeeInvoicesRepository::class
         );
 
     }

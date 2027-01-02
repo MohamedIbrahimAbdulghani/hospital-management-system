@@ -35,6 +35,7 @@ class FortifyServiceProvider extends ServiceProvider
                     \App\Enums\UserRole::DOCTOR => 'doctor.dashboard',
                     \App\Enums\UserRole::HR => 'hr.dashboard',
                     \App\Enums\UserRole::PATIENT => 'patient.dashboard',
+                    \App\Enums\UserRole::RAY_EMPLOYEE => 'ray_employee.dashboard',
                     default => 'dashboard',
                 };
 

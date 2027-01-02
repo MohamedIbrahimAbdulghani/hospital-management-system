@@ -1,7 +1,7 @@
 @extends('Dashboard.layouts.master')
 
 @section('title')
-    {{ __('invoices.invoices') }} - {{ __('doctors.dashboard.portal_title') }}
+    {{ $pageTitle ?? __('invoices.invoices') }} - {{ __('doctors.dashboard.portal_title') }}
 @endsection
 
 @section('css')
@@ -20,7 +20,7 @@
         <div class="my-auto">
             <div class="d-flex">
                 <h4 class="my-auto mb-0 content-title">{{ __('doctors.dashboard.portal_title') }}</h4>
-                <span class="mt-1 mb-0 mr-2 text-muted tx-13">/ {{ __('invoices.invoices') }}</span>
+                <span class="mt-1 mb-0 mr-2 text-muted tx-13">/ {{ $pageTitle ?? __('invoices.invoices') }}</span>
             </div>
         </div>
     </div>
@@ -36,7 +36,7 @@
         <div class="col">
             <div class="card">
                 <div class="card-header pb-0">
-                    <h4 class="card-title mg-b-0">{{ __('invoices.invoices') }}</h4>
+                    <h4 class="card-title mg-b-0">{{ $pageTitle ?? __('invoices.invoices') }}</h4>
                 </div>
                 <div class="card-body">
                     <style>
@@ -94,39 +94,60 @@
                                                     </span>
                                                 </div>
                                             @endif
+                                            @if ($invoice->laboratories_count > 0)
+                                                <div>
+                                                    <span class="badge badge-secondary mt-1">
+                                                        <i class="fas fa-flask ml-1"></i> {{ __('invoices.laboratory') }} ({{ $invoice->laboratories_count }})
+                                                    </span>
+                                                </div>
+                                            @endif
                                         </td>
                                         @if (! empty($showReviewDate))
                                             <td>{{ $invoice->latestDiagnostic?->review_date ?? '-' }}</td>
                                         @endif
                                         <td>
-                                            <div class="dropdown">
-                                                <button aria-expanded="false" aria-haspopup="true" class="btn ripple btn-outline-primary btn-sm" data-toggle="dropdown" type="button">
-                                                    {{ __('doctors.Processes') }} <i class="fas fa-caret-down mr-1"></i>
-                                                </button>
-                                                <div class="dropdown-menu tx-13">
-                                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#add{{ $invoice->id }}">
-                                                        <i class="text-primary fas fa-stethoscope ml-1"></i> {{ __('invoices.add_diagnosis') }}
-                                                    </a>
-                                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#add_review{{ $invoice->id }}">
-                                                        <i class="text-warning far fa-file-alt ml-1"></i> {{ __('invoices.add_review') }}
-                                                    </a>
-                                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#xray_conversion{{ $invoice->id }}">
-                                                        <i class="text-primary fas fa-x-ray ml-1"></i> {{ __('invoices.convert_to_xray') }}
-                                                    </a>
-                                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#laboratorie_conversion{{ $invoice->id }}">
-                                                        <i class="text-warning fas fa-syringe ml-1"></i> {{ __('invoices.convert_to_lab') }}
-                                                    </a>
-                                                    <a class="dropdown-item" href="#" data-toggle="modal" data-target="#delete{{ $invoice->id }}">
-                                                        <i class="text-danger fas fa-trash ml-1"></i> {{ __('invoices.delete_data') }}
-                                                    </a>
+                                            @if ($invoice->invoice_status == 3)
+                                                <a href="{{ route('doctor.diagnostics.show', $invoice->patient_id) }}" class="btn btn-outline-success btn-sm">
+                                                    <i class="fas fa-folder-open ml-1"></i> {{ __('invoices.patient_record') }}
+                                                </a>
+                                            @else
+                                                <div class="dropdown">
+                                                    <button aria-expanded="false" aria-haspopup="true" class="btn ripple btn-outline-primary btn-sm" data-toggle="dropdown" type="button">
+                                                        {{ __('doctors.Processes') }} <i class="fas fa-caret-down mr-1"></i>
+                                                    </button>
+                                                    <div class="dropdown-menu tx-13">
+                                                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#add{{ $invoice->id }}">
+                                                            <i class="text-primary fas fa-stethoscope ml-1"></i> {{ __('invoices.add_diagnosis') }}
+                                                        </a>
+                                                        @if ($invoice->invoice_status == 1)
+                                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#add_review{{ $invoice->id }}">
+                                                                <i class="text-warning far fa-file-alt ml-1"></i> {{ __('invoices.add_review') }}
+                                                            </a>
+                                                        @endif
+                                                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#xray_conversion{{ $invoice->id }}">
+                                                            <i class="text-primary fas fa-x-ray ml-1"></i> {{ __('invoices.convert_to_xray') }}
+                                                        </a>
+                                                        <a class="dropdown-item" href="#" data-toggle="modal" data-target="#laboratorie_conversion{{ $invoice->id }}">
+                                                            <i class="text-warning fas fa-syringe ml-1"></i> {{ __('invoices.convert_to_lab') }}
+                                                        </a>
+                                                        @if ($invoice->invoice_status == 1)
+                                                            <a class="dropdown-item" href="#" data-toggle="modal" data-target="#delete{{ $invoice->id }}">
+                                                                <i class="text-danger fas fa-trash ml-1"></i> {{ __('invoices.delete_data') }}
+                                                            </a>
+                                                        @endif
+                                                    </div>
                                                 </div>
-                                            </div>
+                                            @endif
                                         </td>
                                     </tr>
-                                    @include('Dashboard.Doctor.Invoices.Diagnostics.add_diagnosis')
-                                    @include('Dashboard.Doctor.Invoices.Diagnostics.add_review')
-                                    @include('Dashboard.Doctor.Invoices.Rays.xray_conversion')
-                                    @include('Dashboard.Doctor.Invoices.Laboratories.laboratorie_conversion')
+                                    @if ($invoice->invoice_status != 3)
+                                        @include('Dashboard.Doctor.Invoices.Diagnostics.add_diagnosis')
+                                        @if ($invoice->invoice_status == 1)
+                                            @include('Dashboard.Doctor.Invoices.Diagnostics.add_review')
+                                        @endif
+                                        @include('Dashboard.Doctor.Invoices.Rays.xray_conversion')
+                                        @include('Dashboard.Doctor.Invoices.Laboratories.laboratorie_conversion')
+                                    @endif
                                 @endforeach
                             </tbody>
                         </table>

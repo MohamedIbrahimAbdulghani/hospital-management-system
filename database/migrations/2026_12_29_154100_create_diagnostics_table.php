@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->date('date');
             $table->longText('diagnosis');
-            $table->longText('medicine');
+            $table->longText('medicine')->nullable();
             $table->dateTime('review_date')->nullable();
             $table->foreignId('invoice_id')->constrained('invoices')->cascadeOnDelete();
             $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();

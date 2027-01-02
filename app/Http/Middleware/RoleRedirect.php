@@ -26,6 +26,7 @@ class RoleRedirect
             'doctor' => 'doctor.dashboard',
             'hr' => 'hr.dashboard',
             'patient' => 'patient.dashboard',
+            'ray_employee' => 'ray_employee.dashboard',
             default => null,
         };
 

@@ -22,7 +22,7 @@
 
                     <div class="form-group">
                         <label for="review_medicine{{ $invoice->id }}">{{ __('invoices.medicines') }}</label>
-                        <textarea class="form-control" id="review_medicine{{ $invoice->id }}" name="medicine" rows="4" required></textarea>
+                        <textarea class="form-control" id="review_medicine{{ $invoice->id }}" name="medicine" rows="4"></textarea>
                     </div>
 
                     <div class="form-group">

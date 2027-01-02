@@ -56,4 +56,9 @@ class Invoice extends Model
     {
         return $this->hasMany(Ray::class);
     }
+
+    public function laboratories(): HasMany
+    {
+        return $this->hasMany(Laboratory::class);
+    }
 }

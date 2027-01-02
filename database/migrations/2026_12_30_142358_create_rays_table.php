@@ -17,6 +17,9 @@ return new class extends Migration
             $table->foreignId('invoice_id')->constrained('invoices')->cascadeOnDelete();
             $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();
             $table->foreignId('doctor_id')->constrained('doctors')->cascadeOnDelete();
+            $table->foreignId('employee_id')->nullable()->constrained('ray_employees')->nullOnDelete();
+            $table->longText('description_employee')->nullable();
+            $table->boolean('case')->default(0); // 0 = تحت الإجراء، 1 = مكتملة
             $table->timestamps();
         });
     }

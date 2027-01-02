@@ -45,6 +45,8 @@
                     @include('Dashboard.layouts.sidebars.patient')
                 @elseif(auth()->user()->isHr())
                     @include('Dashboard.layouts.sidebars.hr')
+                @elseif(auth()->user()->isRayEmployee())
+                    @include('Dashboard.layouts.sidebars.ray_employee')
                 @endif
             @endif
         </ul>

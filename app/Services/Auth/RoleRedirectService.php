@@ -39,6 +39,7 @@ class RoleRedirectService
             \App\Enums\UserRole::DOCTOR => 'doctor.dashboard',
             \App\Enums\UserRole::HR => 'hr.dashboard',
             \App\Enums\UserRole::PATIENT => 'patient.dashboard',
+            \App\Enums\UserRole::RAY_EMPLOYEE => 'ray_employee.dashboard',
             default => 'home',
         };
 
@@ -89,6 +90,7 @@ class RoleRedirectService
             'doctor' => ['doctor', 'dashboard/doctor'],
             'hr' => ['hr', 'dashboard/hr'],
             'patient' => ['patient', 'dashboard/patient'],
+            'ray_employee' => ['ray_employee', 'dashboard/ray_employee'],
         ];
 
         foreach ($rolePrefixes as $targetRole => $prefixes) {

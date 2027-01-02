@@ -137,6 +137,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Profile relation for Ray Employee
+     */
+    public function rayEmployee(): HasOne
+    {
+        return $this->hasOne(RayEmployee::class, 'user_id');
+    }
+
+    /**
      * Audit logs for this user
      */
     public function auditLogs(): \Illuminate\Database\Eloquent\Relations\HasMany
@@ -174,6 +182,14 @@ class User extends Authenticatable
     public function isHr(): bool
     {
         return $this->role === \App\Enums\UserRole::HR->value || $this->hasRole(\App\Enums\UserRole::HR->value);
+    }
+
+    /**
+     * Check if user is Ray Employee
+     */
+    public function isRayEmployee(): bool
+    {
+        return $this->role === \App\Enums\UserRole::RAY_EMPLOYEE->value || $this->hasRole(\App\Enums\UserRole::RAY_EMPLOYEE->value);
     }
 
     /**

@@ -18,7 +18,7 @@ class StoreDiagnosisRequest extends FormRequest
             'patient_id' => ['required', 'exists:patients,id'],
             'doctor_id'  => ['required', 'exists:doctors,id'],
             'diagnosis'  => ['required', 'string'],
-            'medicine'   => ['required', 'string'],
+            'medicine'   => ['nullable', 'string'],
         ];
     }
 

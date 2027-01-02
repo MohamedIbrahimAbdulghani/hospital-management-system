@@ -155,6 +155,7 @@
                                                     <th>{{ __('invoices.ray_description') }}</th>
                                                     <th>{{ __('invoices.doctor_name') }}</th>
                                                     <th>{{ __('invoices.date') }}</th>
+                                                    <th>{{ __('invoices.invoice_status') }}</th>
                                                     <th>{{ __('invoices.actions') }}</th>
                                                 </tr>
                                             </thead>
@@ -166,6 +167,18 @@
                                                         <td>{{ $ray->doctor?->name }}</td>
                                                         <td>{{ $ray->created_at?->format('Y-m-d') }}</td>
                                                         <td>
+                                                            @if ($ray->case == 0)
+                                                                <span class="badge badge-danger">{{ __('invoices.status_pending') }}</span>
+                                                            @else
+                                                                <span class="badge badge-success">{{ __('invoices.status_completed') }}</span>
+                                                            @endif
+                                                        </td>
+                                                        <td>
+                                                            @if ($ray->case == 1)
+                                                                <a href="{{ route('doctor.rays.show', $ray->id) }}" class="btn btn-sm btn-success" title="{{ __('invoices.view_ray') }}">
+                                                                    <i class="fas fa-eye"></i>
+                                                                </a>
+                                                            @endif
                                                             @if ($currentDoctor && $ray->doctor_id === $currentDoctor->id)
                                                                 <button type="button" class="btn btn-sm btn-primary" data-toggle="modal" data-target="#edit_ray{{ $ray->id }}">
                                                                     <i class="fas fa-edit"></i>
@@ -173,7 +186,7 @@
                                                                 <button type="button" class="btn btn-sm btn-danger" data-toggle="modal" data-target="#delete_ray{{ $ray->id }}">
                                                                     <i class="fas fa-trash"></i>
                                                                 </button>
-                                                            @else
+                                                            @elseif ($ray->case != 1)
                                                                 <span class="text-muted">-</span>
                                                             @endif
                                                         </td>
@@ -184,7 +197,7 @@
                                                     @endif
                                                 @empty
                                                     <tr>
-                                                        <td colspan="5" class="text-muted">{{ __('patients.no_data') }}</td>
+                                                        <td colspan="6" class="text-muted">{{ __('patients.no_data') }}</td>
                                                     </tr>
                                                 @endforelse
                                             </tbody>

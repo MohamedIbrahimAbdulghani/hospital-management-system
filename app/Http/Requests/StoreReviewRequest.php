@@ -18,7 +18,7 @@ class StoreReviewRequest extends FormRequest
             'patient_id'  => ['required', 'exists:patients,id'],
             'doctor_id'   => ['required', 'exists:doctors,id'],
             'diagnosis'   => ['required', 'string'],
-            'medicine'    => ['required', 'string'],
+            'medicine'    => ['nullable', 'string'],
             'review_date' => ['required', 'date'],
         ];
     }

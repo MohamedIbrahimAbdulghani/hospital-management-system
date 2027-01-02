@@ -26,6 +26,13 @@ class RayRepository implements RayRepositoryInterface
         }
     }
 
+    public function show($id)
+    {
+        $ray = Ray::with(['patient', 'doctor', 'employee.user', 'images'])->findOrFail($id);
+
+        return view('Dashboard.Doctor.Invoices.Rays.view_rays', compact('ray'));
+    }
+
     public function update($request, $id)
     {
         try {

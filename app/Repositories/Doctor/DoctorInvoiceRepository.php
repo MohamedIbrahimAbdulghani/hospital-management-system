@@ -13,7 +13,10 @@ class DoctorInvoiceRepository implements DoctorInvoiceRepositoryInterface
         // 1 = تحت الإجراء
         $invoices = $this->getDoctorInvoicesByStatus(1);
 
-        return view('Dashboard.Doctor.Invoices.index', compact('invoices'));
+        return view('Dashboard.Doctor.Invoices.index', [
+            'invoices' => $invoices,
+            'pageTitle' => __('main-sidebar.examinations_list'),
+        ]);
     }
 
     public function reviewInvoices()
@@ -24,6 +27,7 @@ class DoctorInvoiceRepository implements DoctorInvoiceRepositoryInterface
         return view('Dashboard.Doctor.Invoices.index', [
             'invoices' => $invoices,
             'showReviewDate' => true,
+            'pageTitle' => __('main-sidebar.reviews_list'),
         ]);
     }
 
@@ -32,7 +36,10 @@ class DoctorInvoiceRepository implements DoctorInvoiceRepositoryInterface
         // 3 = مكتملة
         $invoices = $this->getDoctorInvoicesByStatus(3);
 
-        return view('Dashboard.Doctor.Invoices.index', compact('invoices'));
+        return view('Dashboard.Doctor.Invoices.index', [
+            'invoices' => $invoices,
+            'pageTitle' => __('main-sidebar.completed_examinations'),
+        ]);
     }
 
     private function getDoctorInvoicesByStatus(int $status)
@@ -46,7 +53,7 @@ class DoctorInvoiceRepository implements DoctorInvoiceRepositoryInterface
         return Invoice::where('doctor_id', $doctor->id)
             ->where('invoice_status', $status)
             ->with(['patient', 'service', 'group', 'section', 'latestDiagnostic'])
-            ->withCount('rays')
+            ->withCount(['rays', 'laboratories'])
             ->latest()
             ->get();
     }

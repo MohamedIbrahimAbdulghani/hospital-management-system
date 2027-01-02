@@ -166,5 +166,10 @@ return [
     'examinations_list' => 'قائمة الكشوفات',
     'completed_examinations' => 'قائمة الكشوفات المكتملة',
     'reviews_list' => 'قائمة المراجعات',
+    'radiology' => 'الأشعة',
+    'ray_employees_list' => 'قائمة الموظفين',
+    'ray_examinations_list' => 'قائمة الكشوفات',
+    'doctor_examinations' => 'كشوفات الدكتور',
+    'ray_examinations' => 'كشوفات الأشعة',
 
 ];

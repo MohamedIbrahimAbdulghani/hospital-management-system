@@ -46,7 +46,7 @@ class RayController extends Controller
      */
     public function show(string $id)
     {
-        //
+        return $this->rayRepository->show($id);
     }
 
     /**

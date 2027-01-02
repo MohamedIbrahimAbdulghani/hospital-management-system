@@ -77,3 +77,14 @@
         <li><a class="slide-item" href="{{ route('admin.payments.index') }}">{{ __('main-sidebar.payment') }}</a></li>
     </ul>
 </li>
+<li class="slide">
+    <a class="side-menu__item" data-toggle="slide" href="javascript:void(0);">
+        <i class="side-menu__icon fas fa-x-ray"></i>
+        <span class="side-menu__label">{{ __('main-sidebar.radiology') }}</span>
+        <i class="angle fe fe-chevron-down"></i>
+    </a>
+    <ul class="slide-menu">
+        <li><a class="slide-item" href="{{ route('admin.ray_employees.index') }}">{{ __('main-sidebar.ray_employees_list') }}</a></li>
+        <li><a class="slide-item" href="{{ route('admin.rays.index') }}">{{ __('main-sidebar.ray_examinations_list') }}</a></li>
+    </ul>
+</li>

@@ -7,6 +7,7 @@ use App\Http\Controllers\Dashboard\Admin\DoctorController;
 use App\Http\Controllers\Dashboard\Admin\InsuranceController;
 use App\Http\Controllers\Dashboard\Admin\PatientController;
 use App\Http\Controllers\Dashboard\Admin\PaymentController;
+use App\Http\Controllers\Dashboard\Admin\RayEmployeeController;
 use App\Http\Controllers\Dashboard\Admin\ReceiptController;
 use App\Http\Controllers\Dashboard\Admin\SectionController;
 use App\Http\Controllers\Dashboard\Admin\SingleServiceController;
@@ -55,6 +56,8 @@ Route::group([
             Route::view('group-invoices', 'livewire.group_invoices.index')->name('group-invoices');
             Route::resource('receipts', ReceiptController::class);
             Route::resource('payments', PaymentController::class);
+            Route::resource('ray_employees', RayEmployeeController::class);
+            Route::get('/rays', [RayEmployeeController::class, 'rays'])->name('rays.index');
         });
 
     // تحويل المسار القديم للوحة تحكم الأدمن
